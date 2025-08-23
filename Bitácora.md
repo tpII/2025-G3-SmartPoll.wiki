@@ -8,6 +8,7 @@
 - ¿Cómo se integra el lector de huellas para validar?
 - ¿Qué es el QR-TAV? 
 - ¿Qué pasa si escanea el QR-PASE, genera el QR-TAV y no vota?
+- ¿Se tiene que hacer un esquema de conexionado técnico o más lógico? ¿Ambos?
 
 ### TO-DO
 
