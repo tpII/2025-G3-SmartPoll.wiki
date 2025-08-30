@@ -68,3 +68,15 @@
 - **¿En la bitácora se anotan también las preguntas que van surgiendo?**  
   Sí. La bitácora es un documento útil tanto para los integrantes del grupo como para futuros alumnos.  
   Incluir las preguntas permite documentar nuestra línea de pensamiento, nos ayuda a ordenarnos si en algún momento se nos olvida algo, y   facilita que otros identifiquen dudas que quizá no se les hubieran ocurrido.
+
+---
+
+# 30/08/2025
+
+- **¿Ponemos como requerimientos aquellos que provienen de objetivos secundarios? Refiere a los requerimientos funcionales 8 y 9.**
+
+- **¿Cuál es la diferencia entre Blockchain y Hyperledger?**
+
+  **Blockchain:** Es un concepto general que hace referencia a una base de datos distribuida donde la información se organiza en bloques enlazados criptográficamente. Sus características principales son la inmutabilidad de los datos registrados y el uso de mecanismos de consenso entre los nodos de la red para validar las transacciones. Ejemplos de implementaciones de blockchain son Bitcoin y Ethereum.
+
+  **Hyperledger:**  Es un proyecto de la Linux Foundation que reúne diversas implementaciones de blockchain orientadas principalmente a entornos empresariales. A diferencia de las blockchains públicas y abiertas, como Bitcoin o Ethereum, Hyperledger se enfoca en redes privadas o permisionadas, donde solo determinados actores tienen permisos para participar en la lectura y/o escritura de la información.
