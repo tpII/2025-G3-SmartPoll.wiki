@@ -80,3 +80,13 @@
   **Blockchain:** Es un concepto general que hace referencia a una base de datos distribuida donde la información se organiza en bloques enlazados criptográficamente. Sus características principales son la inmutabilidad de los datos registrados y el uso de mecanismos de consenso entre los nodos de la red para validar las transacciones. Ejemplos de implementaciones de blockchain son Bitcoin y Ethereum.
 
   **Hyperledger:**  Es un proyecto de la Linux Foundation que reúne diversas implementaciones de blockchain orientadas principalmente a entornos empresariales. A diferencia de las blockchains públicas y abiertas, como Bitcoin o Ethereum, Hyperledger se enfoca en redes privadas o permisionadas, donde solo determinados actores tienen permisos para participar en la lectura y/o escritura de la información.
+
+---
+
+# 11/09/2025
+
+### Avance
+
+Se definió el flujo de trabajo, estableciendo la conexión lógica entre los diferentes bloques que conforman el sistema. Este esquema se ilustra en la siguiente figura:
+
+![Diagrama de bloques de SmartPoll](https://github.com/user-attachments/assets/960f8f84-1322-446c-9d61-80c71219d6ff)
