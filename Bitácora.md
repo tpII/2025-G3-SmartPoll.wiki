@@ -73,7 +73,9 @@
 
 # 30/08/2025
 
-- **¿Ponemos como requerimientos aquellos que provienen de objetivos secundarios? Refiere a los requerimientos funcionales 8 y 9.**
+### Preguntas
+
+- **¿Ponemos como requerimientos aquellos que provienen de objetivos secundarios?** Sí, los requerimientos derivan de los objetivos, tanto primarios como secundarios. Por lo tanto, cada objetivo debe desglosarse en sus correspondientes requerimientos.
 
 - **¿Cuál es la diferencia entre Blockchain y Hyperledger?**
 
