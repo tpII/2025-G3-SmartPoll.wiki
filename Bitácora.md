@@ -92,3 +92,75 @@
 Se definió el flujo de trabajo, estableciendo la conexión lógica entre los diferentes bloques que conforman el sistema. Este esquema se ilustra en la siguiente figura:
 
 ![Diagrama de bloques de SmartPoll](https://github.com/user-attachments/assets/960f8f84-1322-446c-9d61-80c71219d6ff)
+
+---
+
+# Avance del 13/09/2025
+
+## Avance realizado
+Se implementó la creación de un **usuario**, el cual en etapas posteriores podrá acceder a su **código QR**. Este QR será utilizado como credencial para ingresar al **cuarto oscuro**, facilitando la validación rápida y segura del acceso.
+
+---
+
+### Justificación de decisiones técnicas
+
+#### Lenguaje y framework
+- **Java 21.0.8 + Spring Boot:** Se eligió Java 21 por ser la versión LTS más reciente, con mejoras en rendimiento, seguridad y soporte a largo plazo. Spring Boot se seleccionó porque permite desarrollar aplicaciones de manera más rápida. El encargado del desarrollo de esta parte ya tiene experiencia con estas herramientas.
+
+#### IDE utilizado
+- **IntelliJ IDEA Ultimate:** Se emplea esta herramienta porque ofrece un entorno de desarrollo muy completo, con integración nativa para proyectos **Spring Boot**, soporte para testing, manejo avanzado de dependencias y control de versiones. Además, el encargado de desarrollar el backend ya tiene experiencia con el IDE, lo cuál acelera el desarrollo.
+
+#### Dependencias
+
+Si bien no son necesarias, las siguientes dependencias ayudan a escribir un código más limpio:
+
+- **Lombok:** Se utiliza para simplificar el código, evitando la necesidad de escribir manualmente métodos repetitivos como `getters`, `setters`, `constructores` o `toString`. Mejora la legibilidad y hace más rápido el desarrollo.  
+
+- **MapStruct:** Se incorpora para el mapeo automático entre **entidades** y **DTOs**. De esta forma se evita código repetitivo de conversión.
+
+
+### Errores y soluciones
+
+#### Hot Reload en Spring Boot
+
+Para mejorar la **Developer Experience (DX)** y evitar tener que hacer *ReRun* cada vez que se modifica el código, se configuró el **Hot Reload**. Esto permite que los cambios se detecten automáticamente mientras la aplicación está corriendo.
+
+##### Solución
+
+**Fuente:** [How to reload changes without restart the server manually-springboot application and Intellij IDEA](https://www.youtube.com/watch?v=AnJUjYbZ7rM)
+
+1. Agregar la dependencia en [`pom.xml`](https://github.com/tpII/2025-G3-SmartPoll/blob/master/backend/pom.xml)
+
+    En el proyecto backend, añadir la dependencia de **Spring Boot DevTools**:  
+
+    ```xml
+    <dependency>
+         <groupId>org.springframework.boot</groupId>
+         <artifactId>spring-boot-devtools</artifactId>
+        <scope>runtime</scope>
+     </dependency>
+    ```
+
+    **Nota:** luego de agregarla, sincronizar las dependencias en IntelliJ para que el IDE reconozca el cambio.
+
+2. **Configuración en IntelliJ IDEA**
+     **a)** Habilitar compilación automática
+     
+     Ir a:
+     ```arduino
+         File > Settings > Build, Execution, Deployment > Compiler
+      ```
+      Activar la opción: **Build project automatically** y aplicar los cambios, como se muestra en la siguiente figura.
+
+      <img width="835" height="581" alt="image" src="https://github.com/user-attachments/assets/6aecc831-eb5e-4ba4-8053-9572e5910891" />
+      
+      **b)** Permitir compilación en ejecución
+      
+      Ir a:
+      ```arduino
+         File > Settings > Advanced Settings
+      ```
+
+     Activar la opción: **Allow auto-make to start even if developed application is currently running** y aplicar los cambios, como se muestra en la siguiente figura.
+
+     <img width="672" height="488" alt="image" src="https://github.com/user-attachments/assets/ddca249b-4cd7-4b73-963e-5183b5dcc2a0" />
