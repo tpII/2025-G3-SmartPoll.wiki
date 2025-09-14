@@ -105,7 +105,10 @@ Se implementó la creación de un **usuario**, el cual en etapas posteriores pod
 ### Justificación de decisiones técnicas
 
 #### Lenguaje y framework
-- **Java 21.0.8 + Spring Boot:** Se eligió Java 21 por ser la versión LTS más reciente, con mejoras en rendimiento, seguridad y soporte a largo plazo. Spring Boot se seleccionó porque permite desarrollar aplicaciones de manera más rápida. El encargado del desarrollo de esta parte ya tiene experiencia con estas herramientas.
+- **Java 21.0.8 + Spring Boot:** Se eligió Java 21 por ser la versión LTS más reciente, con mejoras en rendimiento, seguridad y soporte a largo plazo. Spring Boot se seleccionó porque permite desarrollar aplicaciones de manera más rápida. El encargado del desarrollo de esta parte ya tiene experiencia con estas herramientas. La versión de Java se puede ver en la siguiente figura:
+
+<img width="731" height="125" alt="image" src="https://github.com/user-attachments/assets/a433c7f3-cc47-41d3-8796-5d34207faadd" />
+
 
 #### IDE utilizado
 - **IntelliJ IDEA Ultimate:** Se emplea esta herramienta porque ofrece un entorno de desarrollo muy completo, con integración nativa para proyectos **Spring Boot**, soporte para testing, manejo avanzado de dependencias y control de versiones. Además, el encargado de desarrollar el backend ya tiene experiencia con el IDE, lo cuál acelera el desarrollo.
@@ -164,3 +167,148 @@ Para mejorar la **Developer Experience (DX)** y evitar tener que hacer *ReRun* c
      Activar la opción: **Allow auto-make to start even if developed application is currently running** y aplicar los cambios, como se muestra en la siguiente figura.
 
      <img width="672" height="488" alt="image" src="https://github.com/user-attachments/assets/ddca249b-4cd7-4b73-963e-5183b5dcc2a0" />
+
+
+#### Versión RELEASE deprecada en `pom.xml
+
+Al añadir la dependencia de Spring Boot Security para hacer el auth se tuvo el siguiente error:
+
+```bash
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The bean 'securityFilterChainRegistration', defined in class path resource [org/springframework/boot/security/autoconfigure/servlet/SecurityFilterAutoConfiguration.class], could not be registered. A bean with that name has already been defined in class path resource [org/springframework/boot/autoconfigure/security/servlet/SecurityFilterAutoConfiguration.class] and overriding is disabled.
+
+Action:
+
+Consider renaming one of the beans or enabling overriding by setting spring.main.allow-bean-definition-overriding=true
+```
+
+##### Solución
+
+Cambiar en `pom.xml`
+
+```xml
+<dependency>
+   <groupId>org.springframework.boot</groupId>
+   <artifactId>spring-boot-starter-security</artifactId>
+   <version>RELEASE</version>
+   <scope>compile</scope>
+</dependency>
+```
+
+Por:
+
+```xml
+<dependency>
+   <groupId>org.springframework.boot</groupId>
+   <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+```
+
+Si volves a tener un problema de beans con el mismo nombre, podes revisar si añadiste una nueva dependencia en `pom.xml` con etiqueta version con RELEASE.
+
+
+#### Unable to determine Dialect without JDBC metadata
+
+<img width="872" height="341" alt="image" src="https://github.com/user-attachments/assets/e490a99a-c50c-4607-99d1-8576a9c3322c" />
+
+##### Solución 
+
+Hibernate necesita conectarse a la base de datos para detectar el Dialect (la forma en la que SQL debe generarse para un motor específico, por ej.: PostgreSQL). Para ello, añadir en `application.properties` la siguiente linea:
+
+```properties
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+```
+
+#### Errores de imports en mapper de MapStruct
+
+<img width="1471" height="254" alt="image" src="https://github.com/user-attachments/assets/6eac97d5-d2d7-4931-ada5-8175460eb6be" />
+
+##### Solución
+
+MapStruct y Lombok usan procesadores de anotaciones para generar código en tiempo de compilación. Por defecto, el compilador de Maven no sabía cómo procesar las anotaciones de @Mapper (MapStruct) y @Data / @Builder (Lombok). Como consecuencia el error que se mostró.
+
+Se configuró explícitamente el maven-compiler-plugin para incluir los procesadores de anotaciones de MapStruct y Lombok. En el `pom.xml` se añadió dentro de <plugins></plugins>:
+
+```xml
+<plugin>
+   <groupId>org.apache.maven.plugins</groupId>
+   <artifactId>maven-compiler-plugin</artifactId>
+   <version>3.13.0</version>
+   <configuration>
+       <annotationProcessorPaths>
+           <path>
+               <groupId>org.mapstruct</groupId>
+               <artifactId>mapstruct-processor</artifactId>
+               <version>1.5.5.Final</version>
+           </path>
+           <path>
+               <groupId>org.projectlombok</groupId>
+               <artifactId>lombok</artifactId>
+               <version>1.18.32</version>
+           </path>
+           <path>
+               <groupId>org.projectlombok</groupId>
+               <artifactId>lombok-mapstruct-binding</artifactId>
+               <version>0.2.0</version>
+           </path>
+       </annotationProcessorPaths>
+   </configuration>
+</plugin>
+
+```
+
+**Nota:** luego de agregarla, sincronizar las dependencias del `pom.xml` en IntelliJ para que el IDE reconozca el cambio.
+
+#### Anotaciones de Jakarta (`@NotEmpty` en tipo numérico)
+
+<img width="1238" height="299" alt="image" src="https://github.com/user-attachments/assets/99d27836-4d43-4679-a4e6-a3a39e4fda52" />
+
+##### Solución
+
+En el DTO `VoterRequest` tenía la anotación `@NotEmpty` para el tipo numérico Long (para el DNI), lo cuál no se puede. Se utilizó @Positive, lo cuál asegura que este y sea positivo.
+
+
+
+#### Error de sincronización entre entidades y esquema de la BD
+
+<img width="1239" height="255" alt="image" src="https://github.com/user-attachments/assets/28e0e6eb-1aec-4776-8cfd-2aa70086bc8a" />
+
+##### Solución
+
+El error surge al modificar el tipo de un atributo en una entidad. Hibernate intenta reflejar ese cambio en la base de datos, pero no logra realizar el *cast* automático entre los tipos de datos.  
+
+Para que los cambios realizados durante el desarrollo se apliquen correctamente en la base de datos, se puede añadir la siguiente propiedad en el archivo `application.properties`:
+
+```properties
+spring.jpa.hibernate.ddl-auto=create
+```
+
+Con esta configuración Hibernate elimina y recrea las tablas a partir de las entidades. Es útil en etapas tempranas de desarrollo, aunque implica la pérdida de todos los datos. Después si se necesita mayor control se puede utilizar algo como Flyway o Liquibase, que todavía no tengo muy claras.
+
+
+
+#### Error de inicialización de MapStruct por configuración incorrecta del `componentModel`
+
+<img width="1238" height="183" alt="image" src="https://github.com/user-attachments/assets/367ccb16-5cbd-4953-8c5c-d5d30f97a671" />
+
+
+##### Solución
+
+Ocurre porque MapStruct no pudo generar la implementación del `VoterMapper`. La causa directa es que en la interfaz se usó:
+
+```java
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
+```
+
+Corregí la anotación por:
+
+```java
+@Mapper(componentModel = "spring")
+```
+
+Si volves a tener muchos errores de imports, puede que sea algo de Mapstruct que está mal configurado.
