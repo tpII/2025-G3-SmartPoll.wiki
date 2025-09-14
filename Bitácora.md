@@ -121,6 +121,13 @@ Si bien no son necesarias, las siguientes dependencias ayudan a escribir un cód
 
 - **MapStruct:** Se incorpora para el mapeo automático entre **entidades** y **DTOs**. De esta forma se evita código repetitivo de conversión.
 
+#### Long para el DNI
+
+Para representar el DNI se utilizó inicialmente un String, pero resultaba más difícil verificar que fuera un valor válido. Por ello, se decidió utilizar Long. Esta elección también evita inconsistencias al representar el DNI con o sin puntos, tanto internamente como en la API.
+
+El tipo Long ocupa 8 bytes en memoria (más que el String, hay que tener en cuenta esto), lo que es suficiente para almacenar cualquier DNI argentino, que tiene generalmente unos 8 dígitos.
+
+
 
 ### Errores y soluciones
 
@@ -271,8 +278,6 @@ Se configuró explícitamente el maven-compiler-plugin para incluir los procesad
 ##### Solución
 
 En el DTO `VoterRequest` tenía la anotación `@NotEmpty` para el tipo numérico Long (para el DNI), lo cuál no se puede. Se utilizó @Positive, lo cuál asegura que este y sea positivo.
-
-
 
 #### Error de sincronización entre entidades y esquema de la BD
 
