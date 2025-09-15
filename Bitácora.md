@@ -317,3 +317,42 @@ Corregí la anotación por:
 ```
 
 Si volves a tener muchos errores de imports, puede que sea algo de Mapstruct que está mal configurado.
+
+---
+
+# 15/09/2025
+
+## Avance Realizado
+
+Se comenzo a desarrollar la interfaz a la va a acceder el usuario para mostrar validar su identidad y mostrar el código QR. Se desarrollo la vista de login y la vista donde se enseña el código QR.
+
+---
+
+### Decisiones técnicas
+
+Se decidio desarrollar una webapp enfocada en mobile. 
+
+#### Decisión de stack: Vite + React + TypeScript + SWC
+
+##### Tecnologías utilizadas
+
+- *Vite*: lo elegimos porque es un bundler moderno, mucho más rápido que Webpack en modo dev. Para un proyecto donde se va a iterar bastante sobre UI y flujo, ahorra tiempos de build y recarga.
+
+- *React*: se eligio por la familiaridad con el mismo, además posee una comunidad enorme y un ecosistema de librerías que simplifican el desarrollo (ej. para generar QR).
+
+- *TypeScript*: inicialmente dudabamos porque el proyecto no es muy grande y podía ser un poco overkill para esta iteración. Sin embargo, al trabajar en equipo y tener contratos estrictos con el backend (QRs, estados, etc), los tipos ayudan a reducir errores y a documentar mejor el código.
+
+- *SWC*: lo usamos como compilador porque Vite lo soporta y es significativamente más rápido que Babel. Eso se nota en los tiempos de hot-reload.
+
+Para el manejo de dependencias estoy utilizando pnpm, ya que es más eficiente en espacio y velocidad que npm/yarn. No obstante, el proyecto puede ejecutarse también con npm, lo cual facilita la compatibilidad para otros desarrolladores.
+
+La versión de Node.js utilizada es 22.19 (LTS), elegida por estabilidad y soporte a largo plazo. Esta misma versión se especificó en el Dockerfile, de forma que el entorno de desarrollo y el de ejecución sean consistentes.
+
+##### Editor de código utilizado
+
+Como editor de código se esta utilizando *Visual Studio Code* por la versatilidad que brinda y el gran ecosistema de plugins que facilita mucho el desarrollo.
+
+##### Dependencias
+
+Se utilizan librerias como [ShadCn](https://ui.shadcn.com/), [tailwindcss](https://tailwindcss.com/) y [radix-ui](https://www.radix-ui.com/) para agilizar el maquetado de la aplicación, facilitando una interfaz bonita y consistente.
+
