@@ -324,7 +324,7 @@ Si volves a tener muchos errores de imports, puede que sea algo de Mapstruct que
 
 ## Avance Realizado
 
-Se comenzo a desarrollar la interfaz a la va a acceder el usuario para mostrar validar su identidad y mostrar el código QR. Se desarrollo la vista de login y la vista donde se enseña el código QR.
+Se comenzo a desarrollar la interfaz a la va a acceder el usuario para mostrar validar su identidad y mostrar el código QR. Se desarrollo la vista de login y la vista donde se enseña el código QR. Dado que la raspberry de entrada solamente tiene una cámara, para indicarle al usuario que el QR fue escaneado y el mismo es válido, se penso en notificarle directamente en su pantalla.
 
 ---
 
@@ -356,3 +356,38 @@ Como editor de código se esta utilizando *Visual Studio Code* por la versatilid
 
 Se utilizan librerias como [ShadCn](https://ui.shadcn.com/), [tailwindcss](https://tailwindcss.com/) y [radix-ui](https://www.radix-ui.com/) para agilizar el maquetado de la aplicación, facilitando una interfaz bonita y consistente.
 
+#### Errores y soluciones
+
+##### Puerto no expuesto con docker
+
+Al levantar el contenedor de docker del cliente no hubo ningún problema aparente, sin embargo el puerto no estaba siendo expuesto correctamente.
+
+<img width="1045" height="102" alt="2025-09-15_20:22:16" src="https://github.com/user-attachments/assets/d532935e-17bc-4ec0-bca8-fbe34f83361a" />
+
+Si bien el contenedor muestra como esta levantado, a la hora de entrar por el navegador se muestra lo siguiente.
+
+<img width="678" height="529" alt="2025-09-15_20:53:09" src="https://github.com/user-attachments/assets/64e8b41a-60a4-4977-b688-4d3ccae08195" />
+
+Para corregir este error, se tuvo que modificar la última línea del Dockerfile:
+
+```docker
+CMD ["npm", "run", "preview", "--host", "0.0.0.0"]
+```
+
+Se modifico por lo siguiente:
+
+```docker
+CMD ["npm", "run", "preview","--", "--host", "0.0.0.0"]
+```
+
+Como se puede ver a continuación ahora si se expone correctamente el host y puede ser accedido desde el navegador.
+
+<img width="1048" height="100" alt="2025-09-15_20:22:29" src="https://github.com/user-attachments/assets/91b0aa3f-9596-4f6c-aec3-c0c9ac59e846" />
+
+<img width="513" height="706" alt="2025-09-15_20:58:39" src="https://github.com/user-attachments/assets/f79af11e-b1c6-4935-9976-a5aef17ace6c" />
+
+### Preguntas
+
+Durante el desarrollo surgieron las siguientes preguntas que deben ser discutidas con el resto del equipo.
+
+- Para la notificación al usuario del QR, debemos establecer un mecanismo de comunicación entre el cliente y el back. ¿Utilizamos websockets o SSE (Server-Sent Events)? [Articulo de consulta](https://www.freecodecamp.org/news/server-sent-events-vs-websockets/)
