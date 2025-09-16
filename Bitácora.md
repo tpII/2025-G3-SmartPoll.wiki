@@ -391,3 +391,4 @@ Como se puede ver a continuación ahora si se expone correctamente el host y pue
 Durante el desarrollo surgieron las siguientes preguntas que deben ser discutidas con el resto del equipo.
 
 - Para la notificación al usuario del QR, debemos establecer un mecanismo de comunicación entre el cliente y el back. ¿Utilizamos websockets o SSE (Server-Sent Events)? [Articulo de consulta](https://www.freecodecamp.org/news/server-sent-events-vs-websockets/)
+- ¿El QR conviene generarlo en el backend o directamente en el front en base a un payload recibido desde el back? Transmitir una imagen desde el back al front suele ser más costoso que simplemente un payload.
