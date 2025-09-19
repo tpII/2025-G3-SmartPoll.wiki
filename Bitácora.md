@@ -388,7 +388,13 @@ Como se puede ver a continuación ahora si se expone correctamente el host y pue
 
 ### Preguntas
 
-Durante el desarrollo surgieron las siguientes preguntas que deben ser discutidas con el resto del equipo.
+Durante el desarrollo surgieron las siguientes dudas que discutimos en el equipo:
 
-- Para la notificación al usuario del QR, debemos establecer un mecanismo de comunicación entre el cliente y el back. ¿Utilizamos websockets o SSE (Server-Sent Events)? [Articulo de consulta](https://www.freecodecamp.org/news/server-sent-events-vs-websockets/)
-- ¿El QR conviene generarlo en el backend o directamente en el front en base a un payload recibido desde el back? Transmitir una imagen desde el back al front suele ser más costoso que simplemente un payload.
+- **¿Qué mecanismo de comunicación usamos entre el cliente y el backend: WebSockets o SSE (Server-Sent Events)?**  
+  Según el [artículo de consulta](https://www.freecodecamp.org/news/server-sent-events-vs-websockets/) y el [foro en Stack Overflow](https://stackoverflow.com/questions/63583989/performance-difference-between-websocket-and-server-sent-events-sse-for-chat-r), optamos por **SSE**.  
+  La razón es que la comunicación será unidireccional, siempre desde el backend hacia el frontend, enviando eventos como: el payload necesario para generar el QR o la notificación de que el código ya fue consumido. De esta forma, el cliente recibe la información en tiempo real y puede mostrársela al votante.
+
+- **¿Dónde conviene generar el QR: en el backend o en el frontend?**  
+  Transmitir una imagen desde el backend es más costoso que enviar un payload ligero. Por eso, decidimos que el **QR se genere en el frontend**, a partir de la información recibida desde el backend.
+
+- **¿En que idioma debe estar la Interfaz Gráfica?**
