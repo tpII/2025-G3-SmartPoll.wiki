@@ -398,3 +398,90 @@ Durante el desarrollo surgieron las siguientes dudas que discutimos en el equipo
   Transmitir una imagen desde el backend es más costoso que enviar un payload ligero. Por eso, decidimos que el **QR se genere en el frontend**, a partir de la información recibida desde el backend.
 
 - **¿En que idioma debe estar la Interfaz Gráfica?**
+
+# 19/09/2025
+
+## Avance Realizado
+
+Se comenzó a trabajar en el apartado de infraestructura de la pagina web de registro.
+
+## Decisiones técnicas
+
+Se decidió utilizar distintos servicios de AWS (Amazon Web Services) para alojar la plataforma web, debido a su bajo costo y su facilidad de uso.
+Para realizar este despliegue se decidió utilizar Terraform, que nos permite definir la infraestructura como codigo (IaC), facilitando la gestión, versionado y replicación del entorno.
+
+### Servicios Utilizados
+
+1. **AWS ECR (Elastic Container Registry)**
+
+Uso: Registro privado de imágenes de Docker.
+
+Motivo: Integración nativa con ECS, IAM y GitHub Actions. Permite almacenar y versionar las imágenes de forma segura y sin gestionar un registro externo.
+
+2. **AWS ECS (Elastic Container Service) con EC2**
+
+Uso: Orquestación y ejecución de contenedores sobre instancias EC2.
+
+Motivo: Se opta por ECS sobre EC2 (en lugar de Fargate) para mayor control del sistema operativo, costos y configuración de red. Permite escalar añadiendo instancias en distintas AZ y asociarlas a un balanceador de carga. Además Fargate no esta presente en el Free-Tier, así que de todas maneras nunca fue considerado.
+
+3. **Amazon S3 (Simple Storage Service)**
+
+Uso: Almacenamiento de sitio web estático y otros assets.
+
+Motivo: Alta disponibilidad, durabilidad y costo reducido para archivos estáticos. Además se integra fácilmente con CloudFront para la distribución de contenido. Extremadamente barato y confiable, facil de configurar y presente en el Free-Tier.
+
+4. **Amazon CloudFront**
+
+Uso: Content Delivery Network (CDN) para distribuir el contenido estático almacenado en S3.
+
+Motivo: Reduce la latencia al cachear contenido en distintas ubicaciones a lo largo del planeta, mejora la experiencia del usuario y permite usar HTTPS con certificados gestionados por AWS. Transferencia de archivos gratis para el primer TB de data (imposible de alcanzar para este humilde proyecto).
+
+5. **Elastic Load Balancer (ELB)**
+
+  Uso: Balanceo de carga para las instancias EC2 que corren tareas ECS.
+
+  Motivo: Distribuye el tráfico entrante de forma automática, soporta rutas basadas en host/path y facilita escalabilidad y alta disponibilidad entre zonas. En particular se utilizará un Application Load Balancer (ALB), ya que soporta trafico HTTP y es mas recomendable para el uso de plataformas Web.
+
+6. **Relational Database Service (RDS)**
+
+Uso: Despliegue de una base de datos PostgreSQL.
+
+Motivo: Los "devs" decidieron utilizar PostgreSQL como motor de base de datos, y RDS cumple con las siglas BBB (Bueno, Bonito y Barato), ya que esta presente en el Free-Tier por los primeros 12 meses de uso.
+
+## Despliegue con Terraform
+
+### Configuracion de credenciales
+
+Para comenzar a utilizar Terraform, debemos proveer de las credenciales de AWS. Esto se puede hacer de varias formas, pero la mas sencilla y mas acorde a nuestro caso de uso es mediante API keys. Para esto, debemos crear un nuevo usuario de IAM en la cuenta de AWS, y asignarle los permisos necesarios para crear y gestionar los recursos que vamos a utilizar (ECR, ECS, S3, CloudFront, ALB). Una buena practica es utilizar el "Principle of Least Privilege", osea, asignar solo los permisos estrictamente necesarios para el usuario. Sin embargo, para simplificar el proceso, y ya que seremos *extremadamente* cuidadosos con el manejo de las credenciales, vamos a utilizar una cuenta de administrador.
+
+<img alt="image" src="https://github.com/user-attachments/assets/627e0c15-9bfe-40ea-91b3-8661b0b2a581" />
+
+Una vez creadas las Access Keys, podemos descargar por unica vez un archivo .csv con la Key ID y el valor de la misma. Luego, con el comando "aws configure" de la AWS CLI, añadimos las credenciales.
+
+<img width="468" height="140" alt="2025-09-19_11:56:36" src="https://github.com/user-attachments/assets/5936a733-8f60-40c4-ba60-8e4563e22d0f" />
+
+Una vez provisto el OK, podemos observar los recursos desplegados con mas detalle en la consola web de AWS.
+### Diseño de la arquitectura
+
+<img alt="image" src="https://github.com/user-attachments/assets/8702a6df-20b7-4fd9-8f7d-14af2b00ebb6" />
+
+Se decidió utilizar una arquitectura "two-tier", con una subnet publica que hostea un balanceador de carga, y una subnet privada que contiene a las virtual machines, ademas de una base de datos Postgres.
+Ademas, para obtener alta disponibilidad, se replico el entorno en una segunda Availability Zone. Es posible, en un futuro, que aquí se deba añadir un NAT Gateway/ NAT instance en la subnet publica, con el fin de proveer acceso a internet a las instancias. Con fin de minimizar costos, seria conveniente utilizar una instancia lo mas chica posible, como una "t4g.nano", para evitar obtener elevados costos utilizando un NAT Gateway, un servicio que usualmente se denomina "caro" y tal vez no se pueda aprovechar dado al poco volumen de trafico esperado.
+
+### Manejo de archivos
+
+<img alt="image" src="https://github.com/user-attachments/assets/ae4ec872-2c9c-4f3c-8d6f-566547b6da74" />
+
+Se implemento un diseño modular del proyecto de Terraform, dividiendo los archivos de configuracion de cada servicio por separado. Se define un archivo *main.tf* con la configuracion, un archivo *variables.tf* para definir los parametros de entrada y evitar "hardcodear" los valores, ademas de un archivo opcional *outputs.tf* a fin de obtener parametros de salida que puedan ser necesitados por otros modulos.
+
+Se añadieron los modulos de ECR, ECS, S3 ELB y VPC. Aún restan definir los modulos de CloudFront, RDS, y Route 53 en caso de que se requiere al uso de un dominio especifico.
+
+Con el fin de ocultar archivos de configuracion propios de Terraform, como el denominado *state file*, el cual contiene el estado del deploy (includos los datos sensibles), se añadio un archivo *.gitignore* para no trackear el estado de los mismos en el repositorio.
+
+### Despligue del proyecto
+
+Para poder obtener una vista previa de los recursos que se inicializarán, podemos correr el comando *terraform plan*, el cual nos proveerá de una **(MUY) extensa** lista, la cual no sera leída debido a que confiamos en nuestras habilidades de programación.
+
+Para realizar el despliegue, corremos el comando *terraform apply*, con el que obtenemos devuelta la susodicha lista, ademas de una confirmacion final para autorizar el deploy.
+
+<img width="731" height="1048" alt="image" src="https://github.com/user-attachments/assets/0399e484-64c5-4499-b6f8-e70011c803b7" />
