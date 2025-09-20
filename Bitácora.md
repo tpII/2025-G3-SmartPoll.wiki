@@ -472,18 +472,18 @@ Ademas, para obtener alta disponibilidad, se replico el entorno en una segunda A
 
 <img alt="image" src="https://github.com/user-attachments/assets/ae4ec872-2c9c-4f3c-8d6f-566547b6da74" />
 
-Se implemento un diseño modular del proyecto de Terraform, dividiendo los archivos de configuracion de cada servicio por separado. Se define un archivo *main.tf* con la configuracion, un archivo *variables.tf* para definir los parametros de entrada y evitar "hardcodear" los valores, ademas de un archivo opcional *outputs.tf* a fin de obtener parametros de salida que puedan ser necesitados por otros modulos.
+Se implemento un diseño modular del proyecto de Terraform, dividiendo los archivos de configuración de cada servicio por separado. Se define un archivo *main.tf* con la configuración, un archivo *variables.tf* para definir los parámetros de entrada y evitar "hardcodear" los valores, ademas de un archivo opcional *outputs.tf* a fin de obtener valores de salida que puedan ser necesitados por otros módulos.
 
-Se añadieron los modulos de ECR, ECS, S3 ELB y VPC. Aún restan definir los modulos de CloudFront, RDS, y Route 53 en caso de que se requiere al uso de un dominio especifico.
+Se añadieron los módulos de ECR, ECS, S3 ELB y VPC. Aún restan definir los módulos de CloudFront, RDS, y Route 53 en caso de que se requiere al uso de un dominio especifico.
 
 Con el fin de ocultar archivos de configuracion propios de Terraform, como el denominado *state file*, el cual contiene el estado del deploy (includos los datos sensibles), se añadio un archivo *.gitignore* para no trackear el estado de los mismos en el repositorio.
 
-### Despligue del proyecto
+### Despliegue del proyecto
 
-Para poder obtener una vista previa de los recursos que se inicializarán, podemos correr el comando *terraform plan*, el cual nos proveerá de una **(MUY) extensa** lista, la cual no sera leída debido a que confiamos en nuestras habilidades de programación.
+Para poder obtener una vista previa de los recursos que se inicializarán, podemos correr el comando *terraform plan*, el cual nos proveerá de una **(MUY) extensa** lista, la cual no sera leída debido a que confiamos en nuestras habilidades como *solutions architects*.
 
-Para realizar el despliegue, corremos el comando *terraform apply*, con el que obtenemos devuelta la susodicha lista, ademas de una confirmacion final para autorizar el deploy.
+Para realizar el despliegue, corremos el comando *terraform apply*, con el que obtenemos devuelta la susodicha lista, ademas de una confirmación final para autorizar el deploy.
 
 <img width="731" height="1048" alt="image" src="https://github.com/user-attachments/assets/0399e484-64c5-4499-b6f8-e70011c803b7" />
 
-Una vez provisto el OK, podemos observar los recursos desplegados con mas detalle en la consola web de AWS.
+Una vez provista la autorización, podemos observar los recursos desplegados con mas detalle en la consola web de AWS.
