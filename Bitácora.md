@@ -462,7 +462,8 @@ Una vez creadas las Access Keys, podemos descargar por unica vez un archivo .csv
 
 ### Diseño de la arquitectura
 
-<img alt="image" src="https://github.com/user-attachments/assets/8702a6df-20b7-4fd9-8f7d-14af2b00ebb6" />
+<img alt="image" src="https://github.com/user-attachments/assets/91dda4d5-b5e5-4357-bddf-6ed0dca20c52" />
+
 
 Se decidió utilizar una arquitectura "two-tier", con una subnet publica que hostea un balanceador de carga, y una subnet privada que contiene a las virtual machines, ademas de una base de datos Postgres.
 Ademas, para obtener alta disponibilidad, se replico el entorno en una segunda Availability Zone. Es posible, en un futuro, que aquí se deba añadir un NAT Gateway/ NAT instance en la subnet publica, con el fin de proveer acceso a internet a las instancias. Con fin de minimizar costos, seria conveniente utilizar una instancia lo mas chica posible, como una "t4g.nano", para evitar obtener elevados costos utilizando un NAT Gateway, un servicio que usualmente se denomina "caro" y tal vez no se pueda aprovechar dado al poco volumen de trafico esperado.
