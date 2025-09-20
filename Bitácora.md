@@ -460,7 +460,6 @@ Una vez creadas las Access Keys, podemos descargar por unica vez un archivo .csv
 
 <img width="468" height="140" alt="2025-09-19_11:56:36" src="https://github.com/user-attachments/assets/5936a733-8f60-40c4-ba60-8e4563e22d0f" />
 
-Una vez provisto el OK, podemos observar los recursos desplegados con mas detalle en la consola web de AWS.
 ### Diseño de la arquitectura
 
 <img alt="image" src="https://github.com/user-attachments/assets/8702a6df-20b7-4fd9-8f7d-14af2b00ebb6" />
@@ -485,3 +484,5 @@ Para poder obtener una vista previa de los recursos que se inicializarán, podem
 Para realizar el despliegue, corremos el comando *terraform apply*, con el que obtenemos devuelta la susodicha lista, ademas de una confirmacion final para autorizar el deploy.
 
 <img width="731" height="1048" alt="image" src="https://github.com/user-attachments/assets/0399e484-64c5-4499-b6f8-e70011c803b7" />
+
+Una vez provisto el OK, podemos observar los recursos desplegados con mas detalle en la consola web de AWS.
