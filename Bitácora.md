@@ -539,10 +539,12 @@ Se implementaron los endpoints para la generación de códigos QR mediante SSE y
 3. El votante presenta el QR en la mesa de entrada.
 4. La Raspberry Pi escanea el QR y notifica al servidor que fue consumido. A su vez, el servidor comunica a la estación correspondiente dónde se realizará la votación en caso de que el QR no haya sido consumido anteriormente.
 5. Como la conexión SSE con el cliente sigue activa, el servidor envía un último mensaje indicando que el QR ya fue consumido.
-6. El cliente recibe esa notificación y muestra al usuario que ya puede ingresar al cuarto oscuro.
+6. El cliente recibe esa notific
+
+ación y muestra al usuario que ya puede ingresar al cuarto oscuro.
 
 <div align="center">
-    <img width="516" height="330" alt="- visual selection" src="https://github.com/user-attachments/assets/747e0ec5-bc7d-4c12-b124-e8f4751b3505" />
+    <img width="516" height="330" alt="- visual selection" src="https://github.com/user-attachments/assets/8d6fe44e-6192-4d9f-bbd4-6e58df210094" />
 </div>
 
 
@@ -563,3 +565,67 @@ Se implementaron los endpoints para la generación de códigos QR mediante SSE y
 - **¿Debería mostrarse al usuario que ya votó una vez finalizado el proceso?**  
   Actualmente se prioriza la simplicidad del sistema. Sin embargo, podría considerarse esta funcionalidad en el futuro, siempre que no genere riesgos de bloqueo o complejidad adicional en la experiencia del votante.  
 
+
+### Errores y soluciones
+
+#### Modificar id de una entidad
+
+<div align="center">
+    <img width="1473" height="163" alt="image" src="https://github.com/user-attachments/assets/d5f73370-a46b-41c8-aac4-75e3d7d3a45c" />
+</div>
+
+##### Solución
+
+Modifique el id de la entidad. El UUID del token lo genera JPA de forma aleatoria, en lugar de hacerlo con JWT.
+
+
+#### Error en el manejo del handler global de excepciones
+
+<div align="center">
+    <img width="1239" height="147" alt="image" src="https://github.com/user-attachments/assets/25bf005e-c394-4e9b-923b-a3cedf9eed9d" />
+</div>
+
+Producto de utilizar la excepción en:
+
+<div align="center">
+    <img width="972" height="400" alt="image" src="https://github.com/user-attachments/assets/f35acf13-70b3-4cad-827a-b7ddb003eaa1" />
+</div>
+
+##### Solución
+
+Puesto que no me estaba tomando la clase ``NotFoundException`` creada, cambié:
+
+<div align="center">
+    <img width="1040" height="113" alt="image" src="https://github.com/user-attachments/assets/35c0739a-71b7-4ae7-8ae2-f91580858f8a" />
+</div>
+
+Por:
+
+<div align="center">
+    <img width="1041" height="111" alt="image" src="https://github.com/user-attachments/assets/e1c0489b-3366-4826-a787-d76a34a0c538" />
+</div>
+
+De esta forma, el manejador de excepciones puede tomar bien los tipos de excepciones NotFound como un 404 y no un 500 (Internal Server Error).
+
+
+#### Mal manejo de excepciones en Server-Sent Events (SSE)
+
+<div align="center">
+    <img width="1041" height="112" alt="image" src="https://github.com/user-attachments/assets/59f49950-8937-40ff-8c29-6a5f88b36e2a" />
+</div>
+
+##### Solución
+
+El método que maneja la comunicación SSE estaba desarrollado como se muestra en la siguiente figura:
+
+<div align="center">
+   <img width="1528" height="441" alt="image" src="https://github.com/user-attachments/assets/db32ed72-6a94-4b8a-b3b2-0065622243ba" />
+</div>
+
+De esa forma, toda excepción se transforma en un error. Lo cuál no es lo que queremos, en su lugar, se reemplazó por el siguiente método:
+
+<div align="center">
+    <img width="1284" height="577" alt="image" src="https://github.com/user-attachments/assets/6e01e50d-098a-472e-bcd5-6d2cb9d5feea" />
+</div>
+
+De esta forma, las excepciones se convierten en eventos que el emisor envía y luego de ese envío se termina la conexión SSE.
