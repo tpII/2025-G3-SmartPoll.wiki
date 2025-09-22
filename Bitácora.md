@@ -542,7 +542,7 @@ Se implementaron los endpoints para la generación de códigos QR mediante SSE y
 6. El cliente recibe esa notificación y muestra al usuario que ya puede ingresar al cuarto oscuro.
 
 <div align="center">
-    <img width="516" height="390" alt="- visual selection" src="https://github.com/user-attachments/assets/5d1dd7b9-e5d1-43fb-866e-5235a44f1c76" />
+    <img width="516" height="330" alt="- visual selection" src="https://github.com/user-attachments/assets/747e0ec5-bc7d-4c12-b124-e8f4751b3505" />
 </div>
 
 
