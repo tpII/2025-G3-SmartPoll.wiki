@@ -629,3 +629,12 @@ De esa forma, toda excepción se transforma en un error. Lo cuál no es lo que q
 </div>
 
 De esta forma, las excepciones se convierten en eventos que el emisor envía y luego de ese envío se termina la conexión SSE.
+
+
+# 22/09/2025
+
+### Avance
+
+Se documentó el backend para que el equipo pueda trabajar con los distintos endpoints.  
+También se agregó el [README del backend](https://github.com/tpII/2025-G3-SmartPoll/blob/backend/backend/readme.md), con las instrucciones necesarias para levantar el proyecto de forma local.  
+Además, se dejó disponible la colección de pruebas en Postman: [Probar Endpoint en Postman](https://gonzaloblasco.postman.co/workspace/Gonzalo-Blasco's-Workspace~75061af9-c165-4db6-87b2-0c63b99b3517/collection/45810738-88f622fb-0f8f-4832-aea9-e48568f01aa9?action=share&creator=45810738).
