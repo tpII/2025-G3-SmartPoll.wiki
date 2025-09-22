@@ -107,8 +107,9 @@ Se implementó la creación de un **usuario**, el cual en etapas posteriores pod
 #### Lenguaje y framework
 - **Java 21.0.8 + Spring Boot:** Se eligió Java 21 por ser la versión LTS más reciente, con mejoras en rendimiento, seguridad y soporte a largo plazo. Spring Boot se seleccionó porque permite desarrollar aplicaciones de manera más rápida. El encargado del desarrollo de esta parte ya tiene experiencia con estas herramientas. La versión de Java se puede ver en la siguiente figura:
 
-<img width="731" height="125" alt="image" src="https://github.com/user-attachments/assets/a433c7f3-cc47-41d3-8796-5d34207faadd" />
-
+<div align="center">
+    <img width="731" height="125" alt="image" src="https://github.com/user-attachments/assets/a433c7f3-cc47-41d3-8796-5d34207faadd" />
+</div>
 
 #### IDE utilizado
 - **IntelliJ IDEA Ultimate:** Se emplea esta herramienta porque ofrece un entorno de desarrollo muy completo, con integración nativa para proyectos **Spring Boot**, soporte para testing, manejo avanzado de dependencias y control de versiones. Además, el encargado de desarrollar el backend ya tiene experiencia con el IDE, lo cuál acelera el desarrollo.
@@ -162,8 +163,10 @@ Para mejorar la **Developer Experience (DX)** y evitar tener que hacer *ReRun* c
       ```
       Activar la opción: **Build project automatically** y aplicar los cambios, como se muestra en la siguiente figura.
 
-      <img width="835" height="581" alt="image" src="https://github.com/user-attachments/assets/6aecc831-eb5e-4ba4-8053-9572e5910891" />
-      
+      <div align="center">
+          <img width="835" height="581" alt="image" src="https://github.com/user-attachments/assets/6aecc831-eb5e-4ba4-8053-9572e5910891" />
+      </div>
+
       **b)** Permitir compilación en ejecución
       
       Ir a:
@@ -172,9 +175,9 @@ Para mejorar la **Developer Experience (DX)** y evitar tener que hacer *ReRun* c
       ```
 
      Activar la opción: **Allow auto-make to start even if developed application is currently running** y aplicar los cambios, como se muestra en la siguiente figura.
-
-     <img width="672" height="488" alt="image" src="https://github.com/user-attachments/assets/ddca249b-4cd7-4b73-963e-5183b5dcc2a0" />
-
+     <div align="center">
+         <img width="672" height="488" alt="image" src="https://github.com/user-attachments/assets/ddca249b-4cd7-4b73-963e-5183b5dcc2a0" />
+     </div>
 
 #### Versión RELEASE deprecada en `pom.xml
 
@@ -221,7 +224,9 @@ Si volves a tener un problema de beans con el mismo nombre, podes revisar si añ
 
 #### Unable to determine Dialect without JDBC metadata
 
-<img width="872" height="341" alt="image" src="https://github.com/user-attachments/assets/e490a99a-c50c-4607-99d1-8576a9c3322c" />
+<div align="center">
+    <img width="872" height="341" alt="image" src="https://github.com/user-attachments/assets/e490a99a-c50c-4607-99d1-8576a9c3322c" />
+</div>
 
 ##### Solución 
 
@@ -233,7 +238,10 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 
 #### Errores de imports en mapper de MapStruct
 
-<img width="1471" height="254" alt="image" src="https://github.com/user-attachments/assets/6eac97d5-d2d7-4931-ada5-8175460eb6be" />
+<div align="center">
+    <img width="1471" height="254" alt="image" src="https://github.com/user-attachments/assets/6eac97d5-d2d7-4931-ada5-8175460eb6be" />
+</div>
+
 
 ##### Solución
 
@@ -273,7 +281,10 @@ Se configuró explícitamente el maven-compiler-plugin para incluir los procesad
 
 #### Anotaciones de Jakarta (`@NotEmpty` en tipo numérico)
 
-<img width="1238" height="299" alt="image" src="https://github.com/user-attachments/assets/99d27836-4d43-4679-a4e6-a3a39e4fda52" />
+<div align="center">
+    <img width="1238" height="299" alt="image" src="https://github.com/user-attachments/assets/99d27836-4d43-4679-a4e6-a3a39e4fda52" />
+</div>
+
 
 ##### Solución
 
@@ -281,7 +292,9 @@ En el DTO `VoterRequest` tenía la anotación `@NotEmpty` para el tipo numérico
 
 #### Error de sincronización entre entidades y esquema de la BD
 
-<img width="1239" height="255" alt="image" src="https://github.com/user-attachments/assets/28e0e6eb-1aec-4776-8cfd-2aa70086bc8a" />
+<div align="center">
+    <img width="1239" height="255" alt="image" src="https://github.com/user-attachments/assets/28e0e6eb-1aec-4776-8cfd-2aa70086bc8a" />
+</div>
 
 ##### Solución
 
@@ -299,8 +312,9 @@ Con esta configuración Hibernate elimina y recrea las tablas a partir de las en
 
 #### Error de inicialización de MapStruct por configuración incorrecta del `componentModel`
 
-<img width="1238" height="183" alt="image" src="https://github.com/user-attachments/assets/367ccb16-5cbd-4953-8c5c-d5d30f97a671" />
-
+<div align="center">
+    <img width="1238" height="183" alt="image" src="https://github.com/user-attachments/assets/367ccb16-5cbd-4953-8c5c-d5d30f97a671" />
+</div>
 
 ##### Solución
 
@@ -362,11 +376,15 @@ Se utilizan librerias como [ShadCn](https://ui.shadcn.com/), [tailwindcss](https
 
 Al levantar el contenedor de docker del cliente no hubo ningún problema aparente, sin embargo el puerto no estaba siendo expuesto correctamente.
 
-<img width="1045" height="102" alt="2025-09-15_20:22:16" src="https://github.com/user-attachments/assets/d532935e-17bc-4ec0-bca8-fbe34f83361a" />
+<div align="center">
+    <img width="1045" height="102" alt="2025-09-15_20:22:16" src="https://github.com/user-attachments/assets/d532935e-17bc-4ec0-bca8-fbe34f83361a" />
+</div>
 
 Si bien el contenedor muestra como esta levantado, a la hora de entrar por el navegador se muestra lo siguiente.
 
-<img width="678" height="529" alt="2025-09-15_20:53:09" src="https://github.com/user-attachments/assets/64e8b41a-60a4-4977-b688-4d3ccae08195" />
+<div align="center">
+    <img width="678" height="529" alt="2025-09-15_20:53:09" src="https://github.com/user-attachments/assets/64e8b41a-60a4-4977-b688-4d3ccae08195" />
+</div>
 
 Para corregir este error, se tuvo que modificar la última línea del Dockerfile:
 
@@ -382,9 +400,11 @@ CMD ["npm", "run", "preview","--", "--host", "0.0.0.0"]
 
 Como se puede ver a continuación ahora si se expone correctamente el host y puede ser accedido desde el navegador.
 
-<img width="1048" height="100" alt="2025-09-15_20:22:29" src="https://github.com/user-attachments/assets/91b0aa3f-9596-4f6c-aec3-c0c9ac59e846" />
+<div align="center">
+    <img width="1048" height="100" alt="2025-09-15_20:22:29" src="https://github.com/user-attachments/assets/91b0aa3f-9596-4f6c-aec3-c0c9ac59e846" />
 
-<img width="513" height="706" alt="2025-09-15_20:58:39" src="https://github.com/user-attachments/assets/f79af11e-b1c6-4935-9976-a5aef17ace6c" />
+    <img width="513" height="706" alt="2025-09-15_20:58:39" src="https://github.com/user-attachments/assets/f79af11e-b1c6-4935-9976-a5aef17ace6c" />
+</div>
 
 ### Preguntas
 
@@ -414,39 +434,39 @@ Para realizar este despliegue se decidió utilizar Terraform, que nos permite de
 
 1. **AWS ECR (Elastic Container Registry)**
 
-Uso: Registro privado de imágenes de Docker.
+    Uso: Registro privado de imágenes de Docker.
 
-Motivo: Integración nativa con ECS, IAM y GitHub Actions. Permite almacenar y versionar las imágenes de forma segura y sin gestionar un registro externo.
+    Motivo: Integración nativa con ECS, IAM y GitHub Actions. Permite almacenar y versionar las imágenes de forma segura y sin gestionar un registro externo.
 
 2. **AWS ECS (Elastic Container Service) con EC2**
 
-Uso: Orquestación y ejecución de contenedores sobre instancias EC2.
+    Uso: Orquestación y ejecución de contenedores sobre instancias EC2.
 
-Motivo: Se opta por ECS sobre EC2 (en lugar de Fargate) para mayor control del sistema operativo, costos y configuración de red. Permite escalar añadiendo instancias en distintas AZ y asociarlas a un balanceador de carga. Además Fargate no esta presente en el Free-Tier, así que de todas maneras nunca fue considerado.
+    Motivo: Se opta por ECS sobre EC2 (en lugar de Fargate) para mayor control del sistema operativo, costos y configuración de red. Permite escalar añadiendo instancias en distintas AZ y asociarlas a un balanceador de carga. Además Fargate no esta presente en el Free-Tier, así que de todas maneras nunca fue considerado.
 
 3. **Amazon S3 (Simple Storage Service)**
 
-Uso: Almacenamiento de sitio web estático y otros assets.
+    Uso: Almacenamiento de sitio web estático y otros assets.
 
-Motivo: Alta disponibilidad, durabilidad y costo reducido para archivos estáticos. Además se integra fácilmente con CloudFront para la distribución de contenido. Extremadamente barato y confiable, facil de configurar y presente en el Free-Tier.
+    Motivo: Alta disponibilidad, durabilidad y costo reducido para archivos estáticos. Además se integra fácilmente con CloudFront para la distribución de contenido. Extremadamente barato y confiable, facil de configurar y presente en el Free-Tier.
 
 4. **Amazon CloudFront**
 
-Uso: Content Delivery Network (CDN) para distribuir el contenido estático almacenado en S3.
+    Uso: Content Delivery Network (CDN) para distribuir el contenido estático almacenado en S3.
 
-Motivo: Reduce la latencia al cachear contenido en distintas ubicaciones a lo largo del planeta, mejora la experiencia del usuario y permite usar HTTPS con certificados gestionados por AWS. Transferencia de archivos gratis para el primer TB de data (imposible de alcanzar para este humilde proyecto).
+    Motivo: Reduce la latencia al cachear contenido en distintas ubicaciones a lo largo del planeta, mejora la experiencia del usuario y permite usar HTTPS con certificados gestionados por AWS. Transferencia de archivos gratis para el primer TB de data (imposible de alcanzar para este humilde proyecto).
 
 5. **Elastic Load Balancer (ELB)**
 
-  Uso: Balanceo de carga para las instancias EC2 que corren tareas ECS.
+    Uso: Balanceo de carga para las instancias EC2 que corren tareas ECS.
 
-  Motivo: Distribuye el tráfico entrante de forma automática, soporta rutas basadas en host/path y facilita escalabilidad y alta disponibilidad entre zonas. En particular se utilizará un Application Load Balancer (ALB), ya que soporta trafico HTTP y es mas recomendable para el uso de plataformas Web.
+    Motivo: Distribuye el tráfico entrante de forma automática, soporta rutas basadas en host/path y facilita escalabilidad y alta disponibilidad entre zonas. En particular se utilizará un Application Load Balancer (ALB), ya que soporta trafico HTTP y es mas recomendable para el uso de plataformas Web.
 
 6. **Relational Database Service (RDS)**
 
-Uso: Despliegue de una base de datos PostgreSQL.
+    Uso: Despliegue de una base de datos PostgreSQL.
 
-Motivo: Los "devs" decidieron utilizar PostgreSQL como motor de base de datos, y RDS cumple con las siglas BBB (Bueno, Bonito y Barato), ya que esta presente en el Free-Tier por los primeros 12 meses de uso.
+    Motivo: Los "devs" decidieron utilizar PostgreSQL como motor de base de datos, y RDS cumple con las siglas BBB (Bueno, Bonito y Barato), ya que esta presente en el Free-Tier por los primeros 12 meses de uso.
 
 ## Despliegue con Terraform
 
@@ -454,23 +474,30 @@ Motivo: Los "devs" decidieron utilizar PostgreSQL como motor de base de datos, y
 
 Para comenzar a utilizar Terraform, debemos proveer de las credenciales de AWS. Esto se puede hacer de varias formas, pero la mas sencilla y mas acorde a nuestro caso de uso es mediante API keys. Para esto, debemos crear un nuevo usuario de IAM en la cuenta de AWS, y asignarle los permisos necesarios para crear y gestionar los recursos que vamos a utilizar (ECR, ECS, S3, CloudFront, ALB). Una buena practica es utilizar el "Principle of Least Privilege", osea, asignar solo los permisos estrictamente necesarios para el usuario. Sin embargo, para simplificar el proceso, y ya que seremos *extremadamente* cuidadosos con el manejo de las credenciales, vamos a utilizar una cuenta de administrador.
 
-<img alt="image" src="https://github.com/user-attachments/assets/627e0c15-9bfe-40ea-91b3-8661b0b2a581" />
+<div align="center">
+     <img alt="image" src="https://github.com/user-attachments/assets/627e0c15-9bfe-40ea-91b3-8661b0b2a581" />
+</div>
 
 Una vez creadas las Access Keys, podemos descargar por unica vez un archivo .csv con la Key ID y el valor de la misma. Luego, con el comando "aws configure" de la AWS CLI, añadimos las credenciales.
 
-<img width="468" height="140" alt="2025-09-19_11:56:36" src="https://github.com/user-attachments/assets/5936a733-8f60-40c4-ba60-8e4563e22d0f" />
+<div align="center">
+     <img width="468" height="140" alt="2025-09-19_11:56:36" src="https://github.com/user-attachments/assets/5936a733-8f60-40c4-ba60-8e4563e22d0f" />
+</div>
 
 ### Diseño de la arquitectura
 
-<img alt="image" src="https://github.com/user-attachments/assets/91dda4d5-b5e5-4357-bddf-6ed0dca20c52" />
-
+<div align="center">
+    <img alt="image" src="https://github.com/user-attachments/assets/91dda4d5-b5e5-4357-bddf-6ed0dca20c52" />
+</div>
 
 Se decidió utilizar una arquitectura "two-tier", con una subnet publica que hostea un balanceador de carga, y una subnet privada que contiene a las virtual machines, ademas de una base de datos Postgres.
 Ademas, para obtener alta disponibilidad, se replico el entorno en una segunda Availability Zone. Es posible, en un futuro, que aquí se deba añadir un NAT Gateway/ NAT instance en la subnet publica, con el fin de proveer acceso a internet a las instancias. Con fin de minimizar costos, seria conveniente utilizar una instancia lo mas chica posible, como una "t4g.nano", para evitar obtener elevados costos utilizando un NAT Gateway, un servicio que usualmente se denomina "caro" y tal vez no se pueda aprovechar dado al poco volumen de trafico esperado.
 
 ### Manejo de archivos
 
-<img alt="image" src="https://github.com/user-attachments/assets/ae4ec872-2c9c-4f3c-8d6f-566547b6da74" />
+<div align="center">
+    <img alt="image" src="https://github.com/user-attachments/assets/ae4ec872-2c9c-4f3c-8d6f-566547b6da74" />
+</div>
 
 Se implemento un diseño modular del proyecto de Terraform, dividiendo los archivos de configuración de cada servicio por separado. Se define un archivo *main.tf* con la configuración, un archivo *variables.tf* para definir los parámetros de entrada y evitar "hardcodear" los valores, ademas de un archivo opcional *outputs.tf* a fin de obtener valores de salida que puedan ser necesitados por otros módulos.
 
@@ -484,6 +511,55 @@ Para poder obtener una vista previa de los recursos que se inicializarán, podem
 
 Para realizar el despliegue, corremos el comando *terraform apply*, con el que obtenemos devuelta la susodicha lista, ademas de una confirmación final para autorizar el deploy.
 
-<img width="731" height="1048" alt="image" src="https://github.com/user-attachments/assets/0399e484-64c5-4499-b6f8-e70011c803b7" />
+<div align="center">
+    <img width="731" height="1048" alt="image" src="https://github.com/user-attachments/assets/0399e484-64c5-4499-b6f8-e70011c803b7" />
+</div>
 
 Una vez provista la autorización, podemos observar los recursos desplegados con mas detalle en la consola web de AWS.
+
+# 20/09/2025
+
+### Definición final de materiales
+
+Con nuestro profesor a cargo, Gastón Maron, definimos en conjunto que los materiales a utilizar son:
+
+- **Raspberry Pi 3 (mesa de entrada):** se empleará para la lectura y validación del código QR.  
+- **Webcam:** conectada a la Raspberry Pi para escanear el QR del votante en la mesa de entrada.  
+- **Laptop (mesa de votación):** se decidió utilizar una laptop en lugar de una segunda Raspberry Pi, ya que permite realizar el mismo procedimiento sin necesidad de adquirir más hardware adicional.  
+
+
+# 21/09/2025
+
+### Avance
+
+Se implementaron los endpoints para la generación de códigos QR mediante SSE y su posterior consumo. El comportamiento es el siguiente:
+
+1. El cliente solicita un token aleatorio asociado a un QR. En ese momento se abre una sesión SSE, a través de la cual el servidor envía información al cliente cada 1 segundo.
+2. Con ese token, el cliente genera el QR, que no tiene fecha de expiración.
+3. El votante presenta el QR en la mesa de entrada.
+4. La Raspberry Pi escanea el QR y notifica al servidor que fue consumido. A su vez, el servidor comunica a la estación correspondiente dónde se realizará la votación en caso de que el QR no haya sido consumido anteriormente.
+5. Como la conexión SSE con el cliente sigue activa, el servidor envía un último mensaje indicando que el QR ya fue consumido.
+6. El cliente recibe esa notificación y muestra al usuario que ya puede ingresar al cuarto oscuro.
+
+<div align="center">
+    <img width="516" height="390" alt="- visual selection" src="https://github.com/user-attachments/assets/5d1dd7b9-e5d1-43fb-866e-5235a44f1c76" />
+</div>
+
+
+### Decisiones
+
+- **Intervalo de 1 segundo en la actualización del estado del QR:**  
+  Se eligió un intervalo de 1 segundo porque ofrece una experiencia casi en tiempo real para el usuario, sin generar una sobrecarga innecesaria en el servidor ni en la red.  
+
+- **Mensaje final mostrado en el cliente:**  
+  Como la Raspberry Pi en la mesa de entrada no cuenta con una interfaz gráfica para informar al votante, la forma más confiable de brindar retroalimentación es mediante el dispositivo del propio usuario.  
+
+- **Token aleatorio sin fecha de expiración:**  
+  Se optó por no establecer vencimiento en el token para simplificar el flujo y evitar que un votante quede bloqueado si se produce algún retraso. El control de uso se garantiza desde el servidor, que invalida automáticamente un token cuando detecta que ya fue consumido.  
+
+
+### Preguntas
+
+- **¿Debería mostrarse al usuario que ya votó una vez finalizado el proceso?**  
+  Actualmente se prioriza la simplicidad del sistema. Sin embargo, podría considerarse esta funcionalidad en el futuro, siempre que no genere riesgos de bloqueo o complejidad adicional en la experiencia del votante.  
+
