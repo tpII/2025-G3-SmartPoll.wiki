@@ -639,18 +639,43 @@ Se documentó el backend para que el equipo pueda trabajar con los distintos end
 También se agregó el [README del backend](https://github.com/tpII/2025-G3-SmartPoll/blob/backend/backend/readme.md), con las instrucciones necesarias para levantar el proyecto de forma local.  
 Además, se dejó disponible la colección de pruebas en Postman: [Probar Endpoint en Postman](https://gonzaloblasco.postman.co/workspace/Gonzalo-Blasco's-Workspace~75061af9-c165-4db6-87b2-0c63b99b3517/collection/45810738-88f622fb-0f8f-4832-aea9-e48568f01aa9?action=share&creator=45810738).
 
+# 26/09/2025
+
+## Avance
+
+Se incorporaron diferentes perfiles de configuración para el backend, con el objetivo de facilitar el trabajo según el entorno en el que se ejecute la aplicación:
+
+- **dev:** pensado para el desarrollo cotidiano. Es el perfil que se toma por defecto.  
+- **local:** destinado a pruebas locales, por ejemplo si el frontend necesita levantar la aplicación en su máquina y probar integraciones sin depender de otros servicios.  
+- **prod:** preparado para el despliegue en producción, utilizando la base de datos en AWS.
+
+Para que cada integrante del grupo pueda ejecutar la aplicación en el perfil que necesite, solo debe establecer la variable de entorno:
+
+```bash
+SPRING_PROFILES_ACTIVE=[perfil]
+```
+
+Por ejemplo, si alguien quiere trabajar con el perfil local, debería ejecutar:
+
+```bash
+SPRING_PROFILES_ACTIVE=local
+```
+Además, se actualizó la lista de URLs permitidas en la configuración de CORS del backend, agregando la dirección correspondiente al frontend en producción.
+
+
+
 # 28/09/2025
 
 Se hizo la conexión SSE con el backend. Permitiendo notificar al usuario cuando el código fue correctamente escaneado a través de su dispositivo.
 
 <div align="center">
-<img width="470" height="620" alt="image" src="https://github.com/user-attachments/assets/95a815e8-991c-4f14-9d31-5eebb294540c" />
+    <img width="470" height="620" alt="image" src="https://github.com/user-attachments/assets/95a815e8-991c-4f14-9d31-5eebb294540c" />
 </div>
 
 Se contemplo el caso cuando un usuario se loguea luego de escanear el QR. Por la naturaleza del SSE el front no siempre llegaba a detectar que se abría la conexión a tiempo para recibir que el QR fue escaneado. Y se recibia el siguiente error.
 
 <div align="center">
-<img width="1195" height="26" alt="2025-09-27_20:25:48" src="https://github.com/user-attachments/assets/6bfbf29a-131a-4d4e-a820-afefc247705a" />
+    <img width="1195" height="26" alt="2025-09-27_20:25:48" src="https://github.com/user-attachments/assets/6bfbf29a-131a-4d4e-a820-afefc247705a" />
 </div>
 
 Para solucionar este error, el front se encarga de detectar si la conexión fue abierta y aunque no reciba la información del QR scaneado, se presupone que asi fue. (Podría introducir bugs en un futuro, habría que pensar si se debería modificar el back).
