@@ -766,7 +766,7 @@ Se implemento un pequeño script en la Raspberry Pi que lee los QR generados en 
 ### Conexion inicial a la Pi
 
 Se conecto el Pendrive proveido por la catedra, utilizando un cargador de 3A como alimentacion y la conexion a la red se realizo mediante un cable RJ45.
-Para no tener que utilizar el puerto HDMI y conectarla a un monitor, se realizo la conexion a traves de SSH. Para poder descubrir la IP asignada por el server DHCP, utilize Winbox para conectarme a mi Router y ver la IP asignada a la placa.
+Para no tener que utilizar el puerto HDMI y conectarla a un monitor, se realizo la conexion a traves de SSH. Para poder descubrir la IP asignada por el server DHCP, utilicé Winbox para conectarme a mi Router y ver la IP asignada a la placa.
 
 <img alt="image" src="https://github.com/user-attachments/assets/39574b05-39b3-450f-9bd2-58f0f64ef761" />
 
