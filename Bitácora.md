@@ -639,7 +639,7 @@ Se documentó el backend para que el equipo pueda trabajar con los distintos end
 También se agregó el [README del backend](https://github.com/tpII/2025-G3-SmartPoll/blob/backend/backend/readme.md), con las instrucciones necesarias para levantar el proyecto de forma local.  
 Además, se dejó disponible la colección de pruebas en Postman: [Probar Endpoint en Postman](https://gonzaloblasco.postman.co/workspace/Gonzalo-Blasco's-Workspace~75061af9-c165-4db6-87b2-0c63b99b3517/collection/45810738-88f622fb-0f8f-4832-aea9-e48568f01aa9?action=share&creator=45810738).
 
-# 26/09/2025
+# 26/09/2025 (Gonzalo)
 
 ## Avance
 
@@ -662,6 +662,178 @@ SPRING_PROFILES_ACTIVE=local
 ```
 Además, se actualizó la lista de URLs permitidas en la configuración de CORS del backend, agregando la dirección correspondiente al frontend en producción.
 
+# 26/09/2025 (Ramiro)
+
+## Avance Realizado
+
+Se termino con el despliegue de los servicios a utilizar en AWS. Ademas, se incorporo un dominio personalizado para la pagina web. Se configuraron Github Actions para el CICD.
+
+## AWS
+
+### CloudFront
+
+<img alt="image" src="https://github.com/user-attachments/assets/d81704e9-b4a2-477a-9928-f4dc2ce42fb4" />
+
+Se configuro una distribucion de CloudFront, utilizando como origen el Bucket de S3 configurado anteriormente.
+
+Debido a que utilizamos react con react-router, el ruteo a cada ruta de la pagina web se hace del lado del cliente (client-side). Por esto, debemos siempre devolver el archivo "index.html" que se utiliza como "root", excepto por la carpeta "assets", la cual contiene archivos de CSS y JavaScript que son cargados por este archivo HTML. Una vez cargado el JavaScript, se ejecuta en el cliente y el usuario es redirigido a la ruta correspondiente. Por lo tanto, añadimos el siguiente codigo a la configuracion de la distribucion.
+
+```terraform
+  custom_error_response {
+    error_code            = 404
+    response_code         = 200
+    response_page_path    = "/index.html"
+  }
+
+  custom_error_response {
+    error_code            = 403
+    response_code         = 200
+    response_page_path    = "/index.html"
+  }
+```
+
+### RDS
+
+Se realizo el deploy de una base de datos PostgreSQL utilizando RDS. La misma se distribuye en las dos subnets privadas declaradas
+
+<img alt="image" src="https://github.com/user-attachments/assets/dfe49fce-da13-40c9-a2ef-a325f430835f" />
+
+Al realizar el deploy, se nos devuelve un endpoint que debera ser utilizado para la conexion a la DB. Entonces, debemos actualizar la API para que realize las conexiones a la DB utilizando este endpoint.
+
+Se utilizo la instancia "db.t3.micro" presente en el free-tier, ademas de un volumen de EBS de 20Gb.
+
+## Dominio
+
+Para el dominio, utilizamos la plataforma [get.tech](https://get.tech/), la cual nos provee de un dominio .tech por 12 meses utilizando el Github Student Pack. Elegimos el nombre [smartpoll.tech](https://smartpoll.tech) ya que se encontraba disponible.
+
+Debido a que deseamos utilizar HTTPS tanto para el frontend como para el backend, debiamos obtener certificados SSL.
+
+### Certificados
+
+Para los certificados, utilizamos el servicio ACM (AWS Certificate Manager), el cual nos provee certificados publicos (no transferibles) gratuitos para utilizar exclusivamente con servicios propios.
+
+<img alt="image" src="https://github.com/user-attachments/assets/1a9738bb-7660-489e-8a59-20375a8a574e" />
+
+Para poder realizar la validacion de que el dominio nos pertenece, debemos crear entradas CNAME indicadas por AWS.
+
+<img alt="image" src="https://github.com/user-attachments/assets/61a6e486-1726-4a29-b5d6-5ab2f00ca849" />
+
+Luego de que ACM valide nuestro dominio, podemos crear entradas CNAME que apunten a los dominios de Cloudfront para el frontend, y ELB para la API. Asi, tenemos los dominios:
+
+- Frontend: smartpoll.tech
+- API: api.smartpoll.tech
+
+Para no poseer errores de CORS, el dominio smartpoll.tech debio ser añadido a la configuracion de CORS en la imagen de la API.
+
+Para asegurarnos que siempre las conexiones se realizan a traves de HTTPS y no HTTP, se configuraron politicas de redireccion tanto en Cloudfront como en el ELB. Tambien, debio habilitarse un "listener" nuevo en el Load Balancer:
+
+```terraform
+resource "aws_lb_listener" "https_listener" {
+  load_balancer_arn = aws_lb.web_lb.arn
+  port              = "443"
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  certificate_arn   = var.certificate_arn
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.web_tg.arn
+  }
+}
+
+```
+
+## CI/CD (Github Actions)
+
+Para poder realizar un "build" tanto del Frontend como el Backend, se configuraron Github Actions que escuchan commits a la branch Master en los directorios *backend* y *qr-access-app*. Para el frontend, utilizamos el comando *npm run build* y sincronizamos los archivos del build con el bucket de S3, y luego invalidamos la cache de CloudFront para ver los resultados instantaneamente y no tener que esperar a que se cumpla el TTL.
+
+Para el backend, buildeamos la imagen de Docker con el Dockerfile ya presente, y pusheamos la imagen a nuestro registro de ECR privado. Luego, actualizamos la Task de ECS para que apunte a la nueva image, la cual es "taggeada" con el hash del commit para que su nombre sea unico.
+
+Para cumplir con el "Principle of Least Privilege", se configuro un usuario de IAM especifico, con las politicas necesarias para poder llevar a cabo estas, y solo estas acciones.
+
+<img alt="image" src="https://github.com/user-attachments/assets/4d456d89-a975-4949-a590-b59fb8d93554" />
+
+Las access keys de este usuario, ademas de otras variables de interes para las Actions fueron almacenadas utilizando el apartado de "Secrets" del repositorio de Github.
+
+<img alt="image" src="https://github.com/user-attachments/assets/94a105c2-1f3c-4d0e-8d63-70f149dbff62" />
+
+# 27/09/2025
+
+## Avance
+
+Se implemento un pequeño script en la Raspberry Pi que lee los QR generados en la pagina y los valida utilizando un endpoint de la API.
+
+### Conexion inicial a la Pi
+
+Se conecto el Pendrive proveido por la catedra, utilizando un cargador de 3A como alimentacion y la conexion a la red se realizo mediante un cable RJ45.
+Para no tener que utilizar el puerto HDMI y conectarla a un monitor, se realizo la conexion a traves de SSH. Para poder descubrir la IP asignada por el server DHCP, utilize Winbox para conectarme a mi Router y ver la IP asignada a la placa.
+
+<img alt="image" src="https://github.com/user-attachments/assets/39574b05-39b3-450f-9bd2-58f0f64ef761" />
+
+Alli vemos que se le asigno la IP 192.168.9.52, la cual utilizamos para acceder a traves de SSH.
+
+### Script en Python
+
+Utilizaremos las librerías de OpenCV, Pzybar y Requests. Para instalarlas, ejecutamos los comandos:
+
+```bash
+sudo apt update
+sudo apt install python3-pip libzbar0
+pip3 install opencv-python pyzbar requests
+```
+
+Una vez instaladas estas librerias, realizamos el script, el cual es muy simple. Consta de un loop que busca QRs utilizando la camara USB. Si ve un QR valido, lee el contenido asociado a este QR y realiza una request a la API pasando como query este contenido.
+
+```python
+import cv2
+from pyzbar.pyzbar import decode
+import requests
+import time
+
+# Inicia la camara
+cap = cv2.VideoCapture(0)  # 0 = primera camara USB
+api_url = "https://api.smartpoll.tech/api/qr/consume/"
+
+if not cap.isOpened():
+    raise Exception("No se pudo abrir la cámara")
+
+print("Esperando QR...")
+
+last_qr = None
+
+try:
+    while True:
+        ret, frame = cap.read()
+        if not ret:
+            continue
+
+        # decodifica QR en el frame
+        codes = decode(frame)
+
+        for code in codes:
+            qr_data = code.data.decode('utf-8')
+            if qr_data != last_qr:  # evita repeticiones
+                print(f"QR detectado: {qr_data}")
+                try:
+                    url = api_url + qr_data
+                    r = requests.post(url, timeout=5)
+                    print(f"Request a {url} -> {r.status_code}")
+                    print(r.text)
+                except Exception as e:
+                    print(f"Error al hacer request: {e}")
+
+                last_qr = qr_data
+                time.sleep(2)  # pausa para no saturar
+
+except KeyboardInterrupt:
+    print("Saliendo...")
+finally:
+    cap.release()
+    cv2.destroyAllWindows()
+
+```
+
+Una vez terminado el script, se realizo una prueba con el Frontend y la API en local, y se valido de que funciona correctamente.
 
 
 # 28/09/2025
@@ -720,3 +892,4 @@ Para solucionar este error, el front se encarga de detectar si la conexión fue 
 
     }
 ```
+
