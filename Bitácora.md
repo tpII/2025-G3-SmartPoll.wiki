@@ -539,9 +539,7 @@ Se implementaron los endpoints para la generación de códigos QR mediante SSE y
 3. El votante presenta el QR en la mesa de entrada.
 4. La Raspberry Pi escanea el QR y notifica al servidor que fue consumido. A su vez, el servidor comunica a la estación correspondiente dónde se realizará la votación en caso de que el QR no haya sido consumido anteriormente.
 5. Como la conexión SSE con el cliente sigue activa, el servidor envía un último mensaje indicando que el QR ya fue consumido.
-6. El cliente recibe esa notific
-
-ación y muestra al usuario que ya puede ingresar al cuarto oscuro.
+6. El cliente recibe esa notificación y muestra al usuario que ya puede ingresar al cuarto oscuro.
 
 <div align="center">
     <img width="516" height="330" alt="- visual selection" src="https://github.com/user-attachments/assets/8d6fe44e-6192-4d9f-bbd4-6e58df210094" />
