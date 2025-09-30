@@ -98,6 +98,7 @@ Se definió el flujo de trabajo, estableciendo la conexión lógica entre los di
 # Avance del 13/09/2025
 
 ## Avance realizado
+
 Se implementó la creación de un **usuario**, el cual en etapas posteriores podrá acceder a su **código QR**. Este QR será utilizado como credencial para ingresar al **cuarto oscuro**, facilitando la validación rápida y segura del acceso.
 
 ---
@@ -112,6 +113,7 @@ Se implementó la creación de un **usuario**, el cual en etapas posteriores pod
 </div>
 
 #### IDE utilizado
+
 - **IntelliJ IDEA Ultimate:** Se emplea esta herramienta porque ofrece un entorno de desarrollo muy completo, con integración nativa para proyectos **Spring Boot**, soporte para testing, manejo avanzado de dependencias y control de versiones. Además, el encargado de desarrollar el backend ya tiene experiencia con el IDE, lo cuál acelera el desarrollo.
 
 #### Dependencias
@@ -121,6 +123,13 @@ Si bien no son necesarias, las siguientes dependencias ayudan a escribir un cód
 - **Lombok:** Se utiliza para simplificar el código, evitando la necesidad de escribir manualmente métodos repetitivos como `getters`, `setters`, `constructores` o `toString`. Mejora la legibilidad y hace más rápido el desarrollo.  
 
 - **MapStruct:** Se incorpora para el mapeo automático entre **entidades** y **DTOs**. De esta forma se evita código repetitivo de conversión.
+
+#### Datos requeridos para la creación de una cuenta
+
+- **DNI:** utilizado para identificar de manera única a la persona.
+- **Correo electrónico:** servirá para la recuperación de la contraseña en el futuro. Debe ser único por usuario.
+- **Contraseña:** debe tener entre 5 y 64 caracteres de longitud.
+
 
 #### Long para el DNI
 
