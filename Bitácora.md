@@ -900,3 +900,10 @@ Para solucionar este error, el front se encarga de detectar si la conexión fue 
     }
 ```
 
+### 03/10/2025
+
+- **En nuestro caso, ¿tenemos que incluir la notebook en los materiales?. De alguna forma deberíamos dejar en claro cómo implementamos físicamente el cuarto oscuro.** No, no se debe incluir. Para el proyecto como tál se necesitan las 2 raspberrys aunque nosotros lo hayamos implementado solamente con una y una notebook.
+- **¿En el flujo completo debería incluir los objetivos secundarios (nos referimos a múltiples votaciones)? La imagen actual del flujo de trabajo de SmartPoll no lo contempla.** No, no es necesario para el alcance del proyecto. Está bien tener especificado solamente el flujo de una votación.
+- **¿Cuánto hay que desarrollar de los errores en el informe? ¿Todos los que están en la bitácora?** No es necesario poner todo en el informe. Información sobre pipelines, infraestructura, manejo de excepciones, estaría bueno agregarlo a un anexo.
+- **La propuesta inicial dice: “El votante presenta su QR-Pase (impreso o en dispositivo móvil).” Nosotros implementamos el del dispositivo móvil, pero para el impreso no sabemos bien si lo podemos hacer desde la Raspberry Pi de la mesa de entrada con un LCD que muestra si el escaneo es válido o no. Eso implicaría modificar el hardware necesario.** Podemos trabajar bajo supuestos, como por ejemplo que el usuario posee un dispositivo movil compatible con nuestra aplicación.
+- **¿Qué es el TAV?** No sabemos.
