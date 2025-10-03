@@ -899,11 +899,21 @@ Para solucionar este error, el front se encarga de detectar si la conexión fue 
 
     }
 ```
+--- 
 
 ### 03/10/2025
 
-- **En nuestro caso, ¿tenemos que incluir la notebook en los materiales?. De alguna forma deberíamos dejar en claro cómo implementamos físicamente el cuarto oscuro.** No, no se debe incluir. Para el proyecto como tál se necesitan las 2 raspberrys aunque nosotros lo hayamos implementado solamente con una y una notebook.
-- **¿En el flujo completo debería incluir los objetivos secundarios (nos referimos a múltiples votaciones)? La imagen actual del flujo de trabajo de SmartPoll no lo contempla.** No, no es necesario para el alcance del proyecto. Está bien tener especificado solamente el flujo de una votación.
-- **¿Cuánto hay que desarrollar de los errores en el informe? ¿Todos los que están en la bitácora?** No es necesario poner todo en el informe. Información sobre pipelines, infraestructura, manejo de excepciones, estaría bueno agregarlo a un anexo.
-- **La propuesta inicial dice: “El votante presenta su QR-Pase (impreso o en dispositivo móvil).” Nosotros implementamos el del dispositivo móvil, pero para el impreso no sabemos bien si lo podemos hacer desde la Raspberry Pi de la mesa de entrada con un LCD que muestra si el escaneo es válido o no. Eso implicaría modificar el hardware necesario.** Podemos trabajar bajo supuestos, como por ejemplo que el usuario posee un dispositivo movil compatible con nuestra aplicación.
-- **¿Qué es el TAV?** No sabemos.
+- **En nuestro caso, ¿tenemos que incluir la notebook en los materiales?. De alguna forma deberíamos dejar en claro cómo implementamos físicamente el cuarto oscuro.**  
+  No, no se debe incluir. Para el proyecto como tal se necesitan dos Raspberry Pi, aunque en nuestra implementación práctica utilizamos una Raspberry y una notebook.  
+
+- **¿En el flujo completo debería incluir los objetivos secundarios (nos referimos a múltiples votaciones)? La imagen actual del flujo de trabajo de SmartPoll no lo contempla.**  
+  No, no es necesario para el alcance del proyecto. Está bien especificar únicamente el flujo de una votación.  
+
+- **¿Cuánto hay que desarrollar de los errores en el informe? ¿Todos los que están en la bitácora?**  
+  No es necesario incluirlos todos en el informe. Los aspectos más técnicos como pipelines, infraestructura o manejo de excepciones se pueden agregar en un anexo.  
+
+- **La propuesta inicial dice: “El votante presenta su QR-Pase (impreso o en dispositivo móvil).” Nosotros implementamos el del dispositivo móvil, pero para el impreso no sabemos bien si lo podemos hacer desde la Raspberry Pi de la mesa de entrada con un LCD que muestra si el escaneo es válido o no. Eso implicaría modificar el hardware necesario.**  
+  Podemos trabajar bajo supuestos, por ejemplo que el votante dispone de un dispositivo móvil compatible con nuestra aplicación.  
+
+- **¿Qué es el TAV?**  
+  El TAV (Token de Autorización de Voto) se genera cuando la Raspberry de Mesa de Entrada (RME) valida el QR-Pase y comunica a la Raspberry de Cuarto Oscuro (RCO) que se puede votar. La RCO emite un TAV firmado digitalmente con validez de 10 minutos, que habilita al votante a emitir su voto. Al registrar el voto, se comprueba que el TAV siga vigente, se sube a la blockchain y la RME queda habilitada para permitir el ingreso del siguiente votante.  
