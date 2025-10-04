@@ -917,3 +917,28 @@ Para solucionar este error, el front se encarga de detectar si la conexión fue 
 
 - **¿Qué es el TAV?**  
   El TAV (Token de Autorización de Voto) se genera cuando la Raspberry de Mesa de Entrada (RME) valida el QR-Pase y comunica a la Raspberry de Cuarto Oscuro (RCO) que se puede votar. La RCO emite un TAV firmado digitalmente con validez de 10 minutos, que habilita al votante a emitir su voto. Al registrar el voto, se comprueba que el TAV siga vigente, se sube a la blockchain y la RME queda habilitada para permitir el ingreso del siguiente votante.  
+
+---
+
+### 04/10/2025
+
+Se llevó a cabo el desarrollo de la interfaz de votación que estará presente en el cuarto oscuro. Se optó por desarrollar la aplicación utilizando las mismas tecnologías de frontend que se emplearon para la interfaz del QR, con el objetivo de mantener consistencia y reusar conocimientos del equipo.
+
+Luego de discutir los requerimientos con el equipo, se decidió que la generación del Token Anónimo de Votación (TAV) sería responsabilidad de la Raspberry del cuarto oscuro. Para ello, se implementó un pequeño webserver que se conecta al frontend de votación mediante Server-Sent Events (SSE), notificando al front cuando un votante está autorizado y enviándole el TAV correspondiente.
+
+Inicialmente se consideró implementar la aplicación con Next.js, pero tras revisar la documentación y analizar sus propósitos, se concluyó que no era la opción más adecuada para el caso de uso. Finalmente se optó por un frontend con Vite, acompañado de un webserver simple con Node.js + Express, y se utiliza Redis para almacenar los TAVs de manera temporal hasta que caduquen.
+
+Se diseñó todo el ecosistema utilizando Docker, de manera que se pueda levantar fácilmente todo lo que corre en la segunda Raspberry. Durante la configuración del docker-compose se detectó un conflicto:
+
+<div align="center"> <img width="1289" height="362" alt="2025-10-04_11:12:04" src="https://github.com/user-attachments/assets/99b94622-2e5c-42b7-aea7-370c817cce66" /> </div>
+
+El problema se originaba porque en el `Dockerfile` del webserver se copiaba todo el contenido de la carpeta, incluyendo dependencias locales (node_modules), lo que generaba conflictos con las dependencias instaladas dentro del contenedor. La solución consistió en agregar un `.dockerignore`, indicando que se debía ignorar la carpeta de node_modules, evitando así la duplicación y los conflictos.
+
+El webserver corre en red local, permitiendo que otros equipos conectados a la misma puedan hacerle peticiones. Esto se implementó específicamente para que la Raspberry de entrada pueda notificar a la del cuarto oscuro cuando un votante se presenta, iniciando automáticamente el flujo de votación.
+
+Pendientes:
+
+- Implementar mecanismos de seguridad que aseguren que únicamente el dispositivo autorizado (la Raspberry de entrada) pueda comunicarse con el webserver del cuarto oscuro.
+
+- Integración con la gestión de votos y blockchain, para asegurar la trazabilidad y permanencia de los votos emitidos.
+
