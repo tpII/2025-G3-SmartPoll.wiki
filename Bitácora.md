@@ -395,6 +395,8 @@ Si bien el contenedor muestra como esta levantado, a la hora de entrar por el na
     <img width="678" height="529" alt="2025-09-15_20:53:09" src="https://github.com/user-attachments/assets/64e8b41a-60a4-4977-b688-4d3ccae08195" />
 </div>
 
+#### Solución
+
 Para corregir este error, se tuvo que modificar la última línea del Dockerfile:
 
 ```docker
@@ -851,11 +853,17 @@ Se hizo la conexión SSE con el backend. Permitiendo notificar al usuario cuando
     <img width="470" height="620" alt="image" src="https://github.com/user-attachments/assets/95a815e8-991c-4f14-9d31-5eebb294540c" />
 </div>
 
+### Errores y soluciones
+
+#### Conexión SSE llega a abrirse si el QR esta escaneado
+
 Se contemplo el caso cuando un usuario se loguea luego de escanear el QR. Por la naturaleza del SSE el front no siempre llegaba a detectar que se abría la conexión a tiempo para recibir que el QR fue escaneado. Y se recibia el siguiente error.
 
 <div align="center">
     <img width="1195" height="26" alt="2025-09-27_20:25:48" src="https://github.com/user-attachments/assets/6bfbf29a-131a-4d4e-a820-afefc247705a" />
 </div>
+
+#### Solución
 
 Para solucionar este error, el front se encarga de detectar si la conexión fue abierta y aunque no reciba la información del QR scaneado, se presupone que asi fue. (Podría introducir bugs en un futuro, habría que pensar si se debería modificar el back).
 
@@ -934,15 +942,23 @@ Luego de discutir los requerimientos con el equipo, se decidió que la generaci�
 
 Inicialmente se consideró implementar la aplicación con Next.js, pero tras revisar la documentación y analizar sus propósitos, se concluyó que no era la opción más adecuada para el caso de uso. Finalmente se optó por un frontend con Vite, acompañado de un webserver simple con Node.js + Express, y se utiliza Redis para almacenar los TAVs de manera temporal hasta que caduquen.
 
+### Errores y soluciones
+
+#### Docker cannot replace directory
+
 Se diseñó todo el ecosistema utilizando Docker, de manera que se pueda levantar fácilmente todo lo que corre en la segunda Raspberry. Durante la configuración del docker-compose se detectó un conflicto:
 
 <div align="center"> <img width="1289" height="362" alt="2025-10-04_11:12:04" src="https://github.com/user-attachments/assets/99b94622-2e5c-42b7-aea7-370c817cce66" /> </div>
 
-El problema se originaba porque en el `Dockerfile` del webserver se copiaba todo el contenido de la carpeta, incluyendo dependencias locales (node_modules), lo que generaba conflictos con las dependencias instaladas dentro del contenedor. La solución consistió en agregar un `.dockerignore`, indicando que se debía ignorar la carpeta de node_modules, evitando así la duplicación y los conflictos.
+El problema se originaba porque en el `Dockerfile` del webserver se copiaba todo el contenido de la carpeta, incluyendo dependencias locales (node_modules), lo que generaba conflictos con las dependencias instaladas dentro del contenedor. 
+
+#### Solución 
+
+La solución consistió en agregar un `.dockerignore`, indicando que se debía ignorar la carpeta de node_modules, evitando así la duplicación y los conflictos.
 
 El webserver corre en red local, permitiendo que otros equipos conectados a la misma puedan hacerle peticiones. Esto se implementó específicamente para que la Raspberry de entrada pueda notificar a la del cuarto oscuro cuando un votante se presenta, iniciando automáticamente el flujo de votación.
 
-Pendientes:
+### Pendientes:
 
 - Implementar mecanismos de seguridad que aseguren que únicamente el dispositivo autorizado (la Raspberry de entrada) pueda comunicarse con el webserver del cuarto oscuro.
 
