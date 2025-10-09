@@ -426,7 +426,7 @@ Durante el desarrollo surgieron las siguientes dudas que discutimos en el equipo
 - **¿Dónde conviene generar el QR: en el backend o en el frontend?**  
   Transmitir una imagen desde el backend es más costoso que enviar un payload ligero. Por eso, decidimos que el **QR se genere en el frontend**, a partir de la información recibida desde el backend.
 
-- **¿En que idioma debe estar la Interfaz Gráfica?**
+- **¿En que idioma debe estar la Interfaz Gráfica?** Dado que el sistema está pensado para ser implementado en Argentina, se decidió que el idioma de la interfaz gráfica sea en español. Luego se puede añadir la funcionalidad para múltiples idiomas.
 
 # 19/09/2025
 
