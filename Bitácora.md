@@ -901,7 +901,9 @@ Para solucionar este error, el front se encarga de detectar si la conexión fue 
 ```
 --- 
 
-### 03/10/2025
+# 03/10/2025
+
+### Preguntas
 
 - **En nuestro caso, ¿tenemos que incluir la notebook en los materiales?. De alguna forma deberíamos dejar en claro cómo implementamos físicamente el cuarto oscuro.**  
   No, no se debe incluir. Para el proyecto como tal se necesitan dos Raspberry Pi, aunque en nuestra implementación práctica utilizamos una Raspberry y una notebook.  
@@ -920,9 +922,13 @@ Para solucionar este error, el front se encarga de detectar si la conexión fue 
 
 ---
 
-### 04/10/2025
+# 04/10/2025
+
+### Avance
 
 Se llevó a cabo el desarrollo de la interfaz de votación que estará presente en el cuarto oscuro. Se optó por desarrollar la aplicación utilizando las mismas tecnologías de frontend que se emplearon para la interfaz del QR, con el objetivo de mantener consistencia y reusar conocimientos del equipo.
+
+### Justificación de decisiones
 
 Luego de discutir los requerimientos con el equipo, se decidió que la generación del Token Anónimo de Votación (TAV) sería responsabilidad de la Raspberry del cuarto oscuro. Para ello, se implementó un pequeño webserver que se conecta al frontend de votación mediante Server-Sent Events (SSE), notificando al front cuando un votante está autorizado y enviándole el TAV correspondiente.
 
