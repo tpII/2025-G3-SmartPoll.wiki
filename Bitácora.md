@@ -545,7 +545,7 @@ Con nuestro profesor a cargo, Gastón Maron, definimos en conjunto que los mater
 
 Se implementaron los endpoints para la generación de códigos QR mediante SSE y su posterior consumo. El comportamiento es el siguiente:
 
-1. El cliente solicita un token aleatorio asociado a un QR. En ese momento se abre una sesión SSE, a través de la cual el servidor envía información al cliente cada 1 segundo.
+1. El cliente solicita un token aleatorio asociado a un QR. En ese momento se abre una sesión SSE, a través de la cual el servidor envía información al cliente. Las verificaciones en el servidor se realizan cada 1 segundo.
 2. Con ese token, el cliente genera el QR, que no tiene fecha de expiración.
 3. El votante presenta el QR en la mesa de entrada.
 4. La Raspberry Pi escanea el QR y notifica al servidor que fue consumido. A su vez, el servidor comunica a la estación correspondiente dónde se realizará la votación en caso de que el QR no haya sido consumido anteriormente.
@@ -559,7 +559,7 @@ Se implementaron los endpoints para la generación de códigos QR mediante SSE y
 
 ### Decisiones
 
-- **Intervalo de 1 segundo en la actualización del estado del QR:**  
+- **Intervalo de 1 segundo en la verificación del estado del QR:**  
   Se eligió un intervalo de 1 segundo porque ofrece una experiencia casi en tiempo real para el usuario, sin generar una sobrecarga innecesaria en el servidor ni en la red.  
 
 - **Mensaje final mostrado en el cliente:**  
