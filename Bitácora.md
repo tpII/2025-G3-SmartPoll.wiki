@@ -964,3 +964,76 @@ El webserver corre en red local, permitiendo que otros equipos conectados a la m
 
 - Integración con la gestión de votos y blockchain, para asegurar la trazabilidad y permanencia de los votos emitidos.
 
+
+
+___
+
+# 16/10/2025
+
+### Avance
+
+- Se añadió la estructura base de la blockchain del proyecto.
+- Se desarrolló el chaincode en TypeScript, incluyendo la lógica para prevenir TAVs duplicados, registrar nuevos votos y consultar todos los votos.
+- Se creó un script que automatiza el proceso de despliegue de la red blockchain.
+
+
+### Como levantar la Blockchain
+
+1. **Bajar red existente**
+
+   ```bash
+   ./test-network/network.sh down
+   ```
+
+2. **Levantar red con canal, CA y CouchDB**
+
+   ```bash
+   ./test-network/network.sh up createChannel -ca -s couchdb
+   ```
+
+3. **Desplegar chaincode TypeScript**
+
+   ```bash
+   ./test-network/network.sh deployCC -ccn basic -ccp ../chaincode-typescript/ -ccl typescript
+   ```
+
+4. **Configurar entorno para Org1**
+
+   ```bash
+   cd test-network
+   export PATH=${PWD}/../bin:$PATH
+   export FABRIC_CFG_PATH=${PWD}/../config/
+   export CORE_PEER_TLS_ENABLED=true
+   export CORE_PEER_LOCALMSPID="Org1MSP"
+   export CORE_PEER_TLS_ROOTCERT_FILE=${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt
+   export CORE_PEER_MSPCONFIGPATH=${PWD}/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp
+   export CORE_PEER_ADDRESS=localhost:7051
+   ```
+
+5. **Invocar función InitLedger**
+
+   ```bash
+   peer chaincode invoke \
+     -o localhost:7050 \
+     --ordererTLSHostnameOverride orderer.example.com \
+     --tls \
+     --cafile "${PWD}/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem" \
+     -C mychannel -n basic \
+     --peerAddresses localhost:7051 \
+     --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt" \
+     --peerAddresses localhost:9051 \
+     --tlsRootCertFiles "${PWD}/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt" \
+     -c '{"function":"InitLedger","Args":[]}'
+   ```
+
+6. **(Opcional) Consultar datos iniciales**
+
+   ```bash
+   peer chaincode query -C mychannel -n basic -c '{"function":"GetAllVotes","Args":[]}'
+   ```
+
+> **Nota:** Todo este paso a paso puede ejecutarse automáticamente corriendo el script [init.sh](https://github.com/tpII/2025-G3-SmartPoll/blockchain/fabric-chain/init.sh).
+
+
+
+
