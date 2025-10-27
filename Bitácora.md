@@ -1034,6 +1034,19 @@ ___
 
 > **Nota:** Todo este paso a paso puede ejecutarse automáticamente corriendo el script [init.sh](https://github.com/tpII/2025-G3-SmartPoll/blockchain/fabric-chain/init.sh).
 
+---
+
+24/10/2025
+
+Se implementó la comunicación entre el servidor web y la red de Hyperledger Fabric con el objetivo de permitir la emisión y auditoría de votos sobre la blockchain permisionada.
+
+El entorno se encuentra desplegado en Docker, con la red Fabric y el webserver corriendo en contenedores independientes pero dentro de la misma red interna, lo que permite acceso directo a las credenciales y certificados sin requerir un servicio de identidad externo. En un entorno distribuido, esta arquitectura sería equivalente, aunque el webserver debería acceder a los certificados de la organización mediante un mecanismo seguro de almacenamiento o distribución.
+
+Del lado del servidor se desarrolló un cliente (“VotingClient”) encargado de establecer la conexión con el gateway de Fabric. Este componente abstrae la inicialización de credenciales, la conexión gRPC con el peer y la ejecución de transacciones sobre el contrato inteligente. Se definieron dos operaciones principales: castVote, que ejecuta la transacción de creación del voto, y getVotes, que consulta el conteo general.
+
+El contrato inteligente (“VoteContract”) implementa la lógica de negocio sobre el ledger. Define métodos para registrar votos, leer el estado actual y realizar conteos agregados. Se estableció un control de permisos básico a nivel de identidad, de modo que solo el administrador (entidad fiscalizadora) pueda registrar votos o ejecutar el conteo total. Esto garantiza que las organizaciones participantes puedan verificar el contenido del ledger, pero no modificarlo.
+
+El diseño lógico considera un canal de Fabric por cada elección. Esto permitiría aislar los registros de cada proceso electoral y limitar la visibilidad de los participantes al canal en el que intervienen.
 
 
 
