@@ -1036,17 +1036,27 @@ ___
 
 ---
 
-24/10/2025
+# 2025-10-27
 
-Se implementó la comunicación entre el servidor web y la red de Hyperledger Fabric con el objetivo de permitir la emisión y auditoría de votos sobre la blockchain permisionada.
+## Avance
 
-El entorno se encuentra desplegado en Docker, con la red Fabric y el webserver corriendo en contenedores independientes pero dentro de la misma red interna, lo que permite acceso directo a las credenciales y certificados sin requerir un servicio de identidad externo. En un entorno distribuido, esta arquitectura sería equivalente, aunque el webserver debería acceder a los certificados de la organización mediante un mecanismo seguro de almacenamiento o distribución.
+Se desarrolló la integración entre el servidor web (basado en Express) y la red de Hyperledger Fabric, habilitando la emisión y auditoría de votos sobre una blockchain permisionada.
 
-Del lado del servidor se desarrolló un cliente (“VotingClient”) encargado de establecer la conexión con el gateway de Fabric. Este componente abstrae la inicialización de credenciales, la conexión gRPC con el peer y la ejecución de transacciones sobre el contrato inteligente. Se definieron dos operaciones principales: castVote, que ejecuta la transacción de creación del voto, y getVotes, que consulta el conteo general.
+La red Fabric y el webserver corren en contenedores separados dentro del mismo entorno Docker, comunicándose a través de la red interna. Esta configuración permite acceder directamente a las credenciales y certificados de la organización sin depender de un sistema de identidad externo.
 
-El contrato inteligente (“VoteContract”) implementa la lógica de negocio sobre el ledger. Define métodos para registrar votos, leer el estado actual y realizar conteos agregados. Se estableció un control de permisos básico a nivel de identidad, de modo que solo el administrador (entidad fiscalizadora) pueda registrar votos o ejecutar el conteo total. Esto garantiza que las organizaciones participantes puedan verificar el contenido del ledger, pero no modificarlo.
+El webserver expone endpoints HTTP que permiten emitir un voto y consultar los resultados. Internamente utiliza un módulo cliente (“VotingClient”) que gestiona la conexión al gateway de Fabric, incluyendo la inicialización de certificados, la conexión gRPC y la ejecución de transacciones sobre el contrato inteligente.
 
-El diseño lógico considera un canal de Fabric por cada elección. Esto permitiría aislar los registros de cada proceso electoral y limitar la visibilidad de los participantes al canal en el que intervienen.
+Se desarrolló el contrato inteligente (“VoteContract”) que define las operaciones básicas del sistema: creación de votos, lectura del ledger, verificación de existencia y conteo total. Se implementó un control de permisos que restringe la creación y conteo de votos exclusivamente a la entidad administradora, mientras que el resto de las organizaciones pueden mantener nodos participantes con capacidad de lectura y verificación.
 
+### Justificación de decisiones
 
+- Separación de contenedores: se mantuvo el webserver y la red Fabric en entornos distintos para reproducir el esquema de despliegue real, donde el servidor de aplicación y la infraestructura blockchain pueden residir en dominios o máquinas diferentes.
+
+- Blockchain permisionada: se eligió Fabric para asegurar control sobre identidades y permisos, garantizando trazabilidad sin exposición pública del ledger.
+
+- Control de acceso en el contrato: se impuso que solo el administrador pueda emitir y contar votos para preservar la integridad del proceso electoral.
+
+- Un canal por elección: el uso de canales independientes permite aislar los procesos electorales y limitar la visibilidad entre organizaciones, evitando contaminación de datos y simplificando auditorías.
+
+- Comunicación local: aunque actualmente todo corre en la misma máquina, el modelo de conexión es equivalente al que se usaría en un entorno distribuido, con el webserver autenticándose mediante certificados de la organización.
 
