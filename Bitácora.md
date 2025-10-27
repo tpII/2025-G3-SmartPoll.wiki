@@ -1052,8 +1052,6 @@ Se desarrolló el contrato inteligente (“VoteContract”) que define las opera
 
 - Separación de contenedores: se mantuvo el webserver y la red Fabric en entornos distintos para reproducir el esquema de despliegue real, donde el servidor de aplicación y la infraestructura blockchain pueden residir en dominios o máquinas diferentes.
 
-- Blockchain permisionada: se eligió Fabric para asegurar control sobre identidades y permisos, garantizando trazabilidad sin exposición pública del ledger.
-
 - Control de acceso en el contrato: se impuso que solo el administrador pueda emitir y contar votos para preservar la integridad del proceso electoral.
 
 - Un canal por elección: el uso de canales independientes permite aislar los procesos electorales y limitar la visibilidad entre organizaciones, evitando contaminación de datos y simplificando auditorías.
