@@ -1062,4 +1062,4 @@ Se desarrolló el contrato inteligente (“VoteContract”) que define las opera
 
 ## Avance
 
-Se agregó una sincronización entre el webserver y la Raspberry Pi. Ahora el webserver la primera vez que se inicia, se queda esperando hasta detectar una conexión de la Raspberry Pi. Además luego de emitir un voto, vuelve a habilitar a la Raspberry Pi para que pueda scanear otro QR.
+Se agregó una sincronización entre el webserver y la Raspberry Pi. Ahora el webserver cuando se inicia, se queda esperando hasta detectar una conexión de la Raspberry Pi. Además luego de emitir un voto, vuelve a habilitar a la Raspberry Pi para que pueda scanear otro QR.
