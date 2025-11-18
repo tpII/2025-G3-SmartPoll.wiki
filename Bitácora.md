@@ -1058,3 +1058,8 @@ Se desarrolló el contrato inteligente (“VoteContract”) que define las opera
 
 - Comunicación local: aunque actualmente todo corre en la misma máquina, el modelo de conexión es equivalente al que se usaría en un entorno distribuido, con el webserver autenticándose mediante certificados de la organización.
 
+# 2025-11-18
+
+## Avance
+
+Se agregó una sincronización entre el webserver y la Raspberry Pi. Ahora el webserver la primera vez que se inicia, se queda esperando hasta detectar una conexión de la Raspberry Pi. Además luego de emitir un voto, vuelve a habilitar a la Raspberry Pi para que pueda scanear otro QR.
