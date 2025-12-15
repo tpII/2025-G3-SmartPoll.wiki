@@ -1063,3 +1063,13 @@ Se desarrolló el contrato inteligente (“VoteContract”) que define las opera
 ## Avance
 
 Se agregó una sincronización entre el webserver y la Raspberry Pi. Ahora el webserver cuando se inicia, se queda esperando hasta detectar una conexión de la Raspberry Pi. Además luego de emitir un voto, vuelve a habilitar a la Raspberry Pi para que pueda scanear otro QR.
+
+# 2025-12-02
+
+## Problemas
+
+Al intentar levantar la red blockchain se detectaron problemas que impedían que la infraestructura iniciara correctamente. El inconveniente surgió de un día para el otro, sin que se hubieran realizado cambios en la configuración ni en el código respecto a lo que ya se tenía funcionando.
+
+Durante el análisis se probaron distintas alternativas y configuraciones hasta identificar que el problema estaba relacionado con una actualización automática de Docker a la versión 29, la cual resultó incompatible con la infraestructura de Hyperledger Fabric utilizada.
+
+Como solución, se realizó un downgrade de Docker a la versión 28.5.2, permitiendo levantar nuevamente la red blockchain y continuar con el desarrollo con normalidad.
